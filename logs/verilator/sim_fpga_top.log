@@ -1,0 +1,18 @@
+==============================================================
+ HORNET + yazilim AES, Nexys 4 DDR tepe modulu testi
+==============================================================
+  B1 acilis R OK (52)
+  B2 ping H OK (48)
+  B3 anahtar K OK (4b)
+  JA1 tetik genisligi = 202.3 us
+  B4 sifreleme OK ct=69c4e0d86a7b0430d8cdb78070b4c55a
+  B4 sifreleme JA1 tetik goruldu
+  JA1 tetik genisligi = 202.3 us
+  B5 sifreleme OK ct=ae4ea8f78fb85884cb77dc4d11e98392
+  B5 sifreleme JA1 tetik goruldu
+  B6 gecersiz E OK (45)
+==============================================================
+ TUM TESTLER BASARILI
+SIM_RESULT: PASS
+==============================================================
+- /tmp/tmp.gZrlXcNUX0/tb_top.sv:111: Verilog $finish

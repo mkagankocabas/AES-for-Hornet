@@ -90,5 +90,15 @@ report_timing_summary -max_paths 10 -file $root/reports/fpga_timing_summary.rpt
 report_utilization -file $root/reports/fpga_utilization.rpt
 set wns [get_property SLACK [get_timing_paths -max_paths 1 -nworst 1 -setup]]
 file copy -force [file join $root vivado_fpga hornet_aes_fpga.runs impl_1 hornet_nexys4ddr_top.bit] $root/output/hornet_aes_sw.bit
+# ---- teslim loglari: commit edilecek kopyalar (reports/ ve *.log .gitignore'da)
+file mkdir $root/logs/hornet_fpga
+foreach f {sim_fpga_top.log fpga_timing_summary.rpt fpga_utilization.rpt vivado_fpga_build.log} {
+    if {[file exists $root/reports/$f]} { file copy -force $root/reports/$f $root/logs/hornet_fpga/$f }
+}
+set fh [open $root/logs/hornet_fpga/RESULT.txt w]
+puts $fh "Bitstream : output/hornet_aes_sw.bit"
+puts $fh "WNS       : $wns ns"
+puts $fh "Tarih     : [clock format [clock seconds] -format {%Y-%m-%d %H:%M}]"
+close $fh
 puts "### TAMAMLANDI  WNS=$wns ns"
 puts "### Bitstream: $root/output/hornet_aes_sw.bit"

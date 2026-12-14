@@ -5,6 +5,10 @@
 
    pip install pyserial
    python aes_collect.py --port COM4 --n 5000 --out aes_riscv_dataset.npz
+
+   Log: her calistirma logs/python/<tarih>/ altina yazar (--logdir ile degisir):
+     run.log    : port, anahtar, cevaplar, ozet, hata sayisi
+     traces.csv : iz_no, zaman_s, plaintext, ciphertext, referans, ok
 """
 import argparse, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -27,24 +31,41 @@ def main():
     ap.add_argument("--n", type=int, default=1000)
     ap.add_argument("--key", default=KEY_DEFAULT)
     ap.add_argument("--out", default="aes_riscv_dataset.npz")
+    ap.add_argument("--logdir", default=None, help="varsayilan: logs/python/<tarih_saat>")
     a=ap.parse_args()
+
+    root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    logdir=a.logdir or os.path.join(root,"logs","python",time.strftime("%Y%m%d_%H%M%S"))
+    os.makedirs(logdir, exist_ok=True)
+    runlog=open(os.path.join(logdir,"run.log"),"w",encoding="utf-8")
+    csv=open(os.path.join(logdir,"traces.csv"),"w",encoding="utf-8")
+    csv.write("trace,t_s,plaintext,ciphertext,reference,ok\n")
+    _print=print
+    def log(*x):
+        m=" ".join(str(v) for v in x); _print(m); runlog.write(m+"\n"); runlog.flush()
+    log("aes_collect.py  %s"%time.strftime("%Y-%m-%d %H:%M:%S"))
+    log("port=%s baud=%d n=%d key=%s out=%s"%(a.port,a.baud,a.n,a.key,a.out))
 
     key=bytes.fromhex(a.key)
     s=serial.Serial(a.port, a.baud, timeout=2.0); time.sleep(0.1); s.reset_input_buffer()
 
-    if ping(s)!=b"H": print("UYARI: ping yaniti beklenmedik"); 
-    if setkey(s,key)!=b"K": print("UYARI: anahtar yukleme yaniti beklenmedik")
+    r=ping(s);     log("ping 'v' -> %r %s"%(r, "OK" if r==b"H" else "UYARI: beklenmedik"))
+    r=setkey(s,key); log("key  'k' -> %r %s"%(r, "OK" if r==b"K" else "UYARI: beklenmedik"))
 
     pts=[]; cts=[]; bad=0; t0=time.time()
     for i in range(a.n):
         p=os.urandom(16)
         c=enc(s,p)
-        if len(c)!=16: print("HATA: 16 bayt gelmedi (%d). COM/port?"%len(c)); break
+        if len(c)!=16: log("HATA: 16 bayt gelmedi (%d). COM/port?"%len(c)); break
         ref=aes128_encrypt(int.from_bytes(key,'big'), int.from_bytes(p,'big')).to_bytes(16,'big')
-        if c!=ref: bad+=1; print("[HATA] iz %d ct uyusmadi"%i)
+        if c!=ref: bad+=1; log("[HATA] iz %d ct uyusmadi"%i)
+        csv.write("%d,%.4f,%s,%s,%s,%d\n"%(i,time.time()-t0,p.hex(),c.hex(),ref.hex(),int(c==ref)))
         pts.append(p); cts.append(c)
     dt=time.time()-t0
-    print("%d iz, %d hata, %.1f s"%(len(pts),bad,dt))
+    log("%d iz, %d hata, %.1f s"%(len(pts),bad,dt))
+    log("SONUC: %s"%("PASS" if bad==0 and len(pts)==a.n else "FAIL"))
+    log("log klasoru: %s"%logdir)
+    csv.close()
 
     # SCAAML'e yakin: pt, ct, key kaydet (EM izleri ayrica eklenir)
     try:

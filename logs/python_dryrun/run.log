@@ -1,0 +1,7 @@
+aes_collect.py  2026-12-14 02:24:38
+port=/dev/pts/0 baud=115200 n=200 key=2b7e151628aed2a6abf7158809cf4f3c out=/tmp/dry.npz
+ping 'v' -> b'H' OK
+key  'k' -> b'K' OK
+200 iz, 0 hata, 0.0 s
+SONUC: PASS
+log klasoru: logs/python_dryrun

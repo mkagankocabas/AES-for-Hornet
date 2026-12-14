@@ -2,6 +2,22 @@
 
 İTÜ GSTL EM yan-kanal düzeneği için AES-128 hedefleri. Kart: Nexys 4 DDR (Artix-7 XC7A100T). **Ana sistem: Hornet RISC-V üzerinde yazılım AES.**
 
+## Laba gitmeden önce: hocanın istediği maddeler
+
+| İstenen | Nerede | Durum |
+|---|---|---|
+| Hornet RTL'in tamamı | `rtl/core`, `rtl/soc`, `rtl/fpu` | var. **Kaynağı açık soru:** [docs/HORNET_KAYNAGI.md](docs/HORNET_KAYNAGI.md) |
+| Hornet belleğine ne yükleniyor | [docs/BELLEK_VE_DERLEME.md](docs/BELLEK_VE_DERLEME.md), `firmware_image/` | var (imem/dmem hex, ELF, dump, map) |
+| C kodu nasıl derleniyor | [docs/BELLEK_VE_DERLEME.md](docs/BELLEK_VE_DERLEME.md), `build.py` | var |
+| Tüm C kodu | `sw/` | var |
+| Donanım blok diyagramları | [docs/BLOK_DIYAGRAMLARI.md](docs/BLOK_DIYAGRAMLARI.md), `docs/img/*.svg` | var |
+| C AES'in Hornet'te doğru ciphertext verdiği simülasyon | `logs/hornet_sw_sim/` (xsim), `logs/verilator/` (Verilator) | PASS, iki simülatörde |
+| UART + tetik senkronlu FPGA tasarımı | `fpga/`, kart simülasyonu `logs/verilator/sim_fpga_top.log` | simülasyon PASS, **bitstream üretilecek** |
+| Python script + loglar | `test/aes_collect.py`, `logs/python_dryrun/` | kuru çalıştırma var, **kart logu labda** |
+| MATLAB tarafı / senkronizasyon | `matlab/aes_capture.m`, [docs/LAB_AKISI.md](docs/LAB_AKISI.md) | şablon; osiloskop fonksiyonları labın koduyla doldurulacak |
+
+Adım adım: [docs/LAB_AKISI.md](docs/LAB_AKISI.md).
+
 Ortak UART protokolü (115200 8N1), MATLAB toplama kodu hepsinde değişmeden çalışır:
 
 | PC → FPGA | FPGA → PC |
@@ -19,7 +35,7 @@ Ortak UART protokolü (115200 8N1), MATLAB toplama kodu hepsinde değişmeden ç
 **Mantık:** STM32 veri setindeki AES mikrodenetleyicide yazılımla çalışıyor. RISC-V karşılığı için AES, Hornet işlemcisinde C koduyla çalışır; sızıntı tipi (bayt bayt S-box) ve SCAAML saldırı noktaları aynı kalır.
 
 Firmware: `sw/examples/aes-uart-fpga/aes_sca_main.c` — AES-128 + UART protokolü + tetik.
-Tetik: şifreleme boyunca GPIO 24 yüksek → **PMOD JA1** (LED0 ayna). Şifreleme ~170 µs.
+Tetik: şifreleme boyunca GPIO 24 yüksek → **PMOD JA1** (LED0 ayna). Şifreleme ~170–200 µs (GCC sürümüne bağlı; GCC 14.2 ile Verilator'da 202.3 µs).
 
 ### 1A. Firmware gömülü Hornet bitstream'i
 
@@ -50,7 +66,9 @@ Kartta labın Hornet bitstream'i varsa yalnızca firmware değişir.
 | `run_all.bat` | Derleme + xsim, sonuç `reports/RESULT.txt` |
 | `test/aes_collect.py` | Kartta UART kontrolü (osiloskopsuz, MATLAB kapalıyken): `python test/aes_collect.py --port COM4 --n 1000` |
 | `test/aes_ref.py` | Referans AES |
-| `logs/hornet_sw_sim/` | Derleme + simülasyon logları |
+| `logs/hornet_sw_sim/` | Derleme + simülasyon logları (xsim) |
+| `sim_verilator.sh` | Linux/WSL'de Vivado'suz ikinci simülasyon (SoC + kart tepe modülü), `logs/verilator/` |
+| `test/fake_board.py` | Kart olmadan Python scriptini denemek için sanal kart (Linux/macOS) |
 
 Sonuç (10.12.2026, Vivado 2026.1):
 - Firmware `aes_sca.elf`, text 3380 B
