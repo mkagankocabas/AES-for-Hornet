@@ -1,4 +1,3 @@
-# program.tcl - bitstream/hornet_aes.bit -> Nexys 4 DDR (USB-JTAG)
 set root [file normalize [file join [file dirname [info script]] ..]]
 open_hw_manager
 connect_hw_server

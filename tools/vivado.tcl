@@ -1,7 +1,3 @@
-# vivado.tcl - GSTL HORNET-RV32IM + yazilim AES
-#   vivado -mode batch -source tools/vivado.tcl -tclargs sim   -> yalniz simulasyon
-#   vivado -mode batch -source tools/vivado.tcl -tclargs bit   -> simulasyon + sentez + bitstream
-# Girdi: firmware_image/aes_sca.mem (tools/firmware.bat uretir)
 set mode [lindex $argv 0]
 set root [file normalize [file join [file dirname [info script]] ..]]
 cd $root
@@ -22,7 +18,6 @@ proc run_ok {run} {
     }
 }
 
-# ---- simulasyon (tetik genisligi dahil)
 file mkdir $root/logs/sim
 launch_simulation -simset sim_1 -mode behavioral
 close_sim -force
@@ -33,7 +28,6 @@ if {[string first "SIM_RESULT: PASS" $txt] < 0} { error "Simulasyon basarisiz: l
 puts "### SIMULASYON PASS"
 if {$mode ne "bit"} { return }
 
-# ---- sentez + implementasyon + bitstream
 launch_runs synth_1 -jobs 4
 wait_on_run synth_1
 run_ok synth_1

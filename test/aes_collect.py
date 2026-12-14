@@ -1,15 +1,4 @@
 #!/usr/bin/env python3
-"""Hornet'te kosan yazilim AES'ten UART ile RISC-V EM veri seti toplar.
-   Her iz icin: acik metin gonder -> sifreli metni oku -> (referansla dogrula) ->
-   (pt, ct) kaydet. EM izi osiloskop/MATLAB tarafinda trigger ile ayrica alinir.
-
-   pip install pyserial
-   python aes_collect.py --port COM4 --n 5000 --out aes_riscv_dataset.npz
-
-   Log: her calistirma logs/python/<tarih>/ altina yazar (--logdir ile degisir):
-     run.log    : port, anahtar, cevaplar, ozet, hata sayisi
-     traces.csv : iz_no, zaman_s, plaintext, ciphertext, referans, ok
-"""
 import argparse, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from aes_ref import aes128_encrypt
@@ -18,7 +7,7 @@ try:
 except ImportError:
     print("pyserial gerekli: pip install pyserial"); sys.exit(1)
 
-KEY_DEFAULT = "2b7e151628aed2a6abf7158809cf4f3c"   # acilis anahtari
+KEY_DEFAULT = "2b7e151628aed2a6abf7158809cf4f3c"
 
 def ping(s):   s.write(b"v");                 return s.read(1)
 def setkey(s,k): s.write(b"k"+k);             return s.read(1)
@@ -67,7 +56,6 @@ def main():
     log("log klasoru: %s"%logdir)
     csv.close()
 
-    # SCAAML'e yakin: pt, ct, key kaydet (EM izleri ayrica eklenir)
     try:
         import numpy as np
         np.savez(a.out,

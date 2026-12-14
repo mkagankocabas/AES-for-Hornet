@@ -26,5 +26,5 @@ Time resolution is 1 ps
  12 sifreleme, 12 tetik, tetik genisligi 505.7 - 505.7 us
  TUM TESTLER BASARILI
 SIM_RESULT: PASS
-$finish called at time : 48905205 ns : File "C:/Users/MKKOMEN3/Desktop/AI-for-SCA/tb/tb_hornet_aes_top.sv" Line 134
-INFO: xsimkernel Simulation Memory Usage: 29384 KB (Peak: 29384 KB), Simulation CPU Usage: 145264 ms
+$finish called at time : 48905205 ns : File "C:/Users/MKKOMEN3/Desktop/AI-for-SCA/tb/tb_hornet_aes_top.sv" Line 125
+INFO: xsimkernel Simulation Memory Usage: 28416 KB (Peak: 28416 KB), Simulation CPU Usage: 152733 ms

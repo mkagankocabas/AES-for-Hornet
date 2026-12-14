@@ -1,5 +1,4 @@
 @echo off
-REM bitstream\hornet_aes.bit -> Nexys 4 DDR
 setlocal
 cd /d "%~dp0"
 if not exist build mkdir build

@@ -1,5 +1,4 @@
 @echo off
-REM Firmware + simulasyon + sentez -> bitstream\hornet_aes.bit
 setlocal
 set RC=0
 cd /d "%~dp0"

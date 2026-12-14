@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-"""tb_hornet_aes_top icin test vektorleri (test/vectors.mem). Her satir: anahtar pt ct.
-Ilk acik metin 0x2d ile biter (GSTL loader_wb reset dizisi testi, bkz. hornet_aes_top.v)."""
 import os, random, sys
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D)
 from aes_ref import aes128_encrypt

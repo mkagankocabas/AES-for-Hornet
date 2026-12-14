@@ -1,4 +1,3 @@
-/* GSTL HORNET-RV32IM: tek bellek (komut + veri), 64 KB, reset vektoru 0x1000_0000 */
 OUTPUT_ARCH(riscv)
 ENTRY(_start)
 

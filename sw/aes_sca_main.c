@@ -1,17 +1,5 @@
-/*============================================================================
- * aes_sca_main.c - GSTL HORNET-RV32IM uzerinde YAZILIM AES-128 (SCA hedefi)
- *
- *   acilista          -> 'R' self-test gecti  /  'X' kaldi
- *   'v'               -> 'H'            (ping)
- *   'k' + 16 anahtar  -> 'K'            (anahtar yukle, tetikleme yok)
- *   'p' + 16 ac.metin -> 16 sifreli b.  (TETIKLEMELI sifreleme)
- *   diger             -> 'E'
- *
- * Tetik: gpio_wb bit 0 -> PMOD JA8 (JA1 ve LED0 ayna). Tetik yuksekken yalnizca
- * aes_encrypt() calisir: UART gonderimi yok, kesmeler kapali.
- *==========================================================================*/
 #include "hornet_io.h"
-/*---------------------------------------------------------------- AES-128 */
+
 static const uint8_t sbox[256] = {
     0x63, 0x7c, 0x77, 0x7b, 0xf2, 0x6b, 0x6f, 0xc5, 0x30, 0x01, 0x67, 0x2b, 0xfe, 0xd7, 0xab, 0x76,
     0xca, 0x82, 0xc9, 0x7d, 0xfa, 0x59, 0x47, 0xf0, 0xad, 0xd4, 0xa2, 0xaf, 0x9c, 0xa4, 0x72, 0xc0,
@@ -35,7 +23,6 @@ static uint8_t RoundKey[176];
 
 static inline uint8_t xtime(uint8_t x){ return (uint8_t)((x<<1) ^ (((x>>7)&1)*0x1b)); }
 
-/* Anahtar genisletme (FIPS-197): 16 bayt -> 176 bayt tur anahtari */
 static void aes_key_expansion(const uint8_t *key)
 {
     static const uint8_t rcon[11] =
@@ -63,7 +50,6 @@ static void add_round_key(uint8_t round, uint8_t *s)
 }
 static void sub_bytes(uint8_t *s){ int i; for(i=0;i<16;i++) s[i]=sbox[s[i]]; }
 
-/* durum sutun-sirali: s[r + 4c]; satir r, r bayt sola dondurulur */
 static void shift_rows(uint8_t *s)
 {
     uint8_t t;
@@ -80,7 +66,6 @@ static void mix_columns(uint8_t *s)
     }
 }
 
-/* in (16 bayt) -> out (16 bayt) sifreli, mevcut RoundKey ile */
 static void aes_encrypt(const uint8_t *in, uint8_t *out)
 {
     int i, round;
@@ -92,8 +77,6 @@ static void aes_encrypt(const uint8_t *in, uint8_t *out)
     sub_bytes(out); shift_rows(out); add_round_key(10, out);
 }
 
-/*---------------------------------------------------------------- acilis vektoru */
-/* FIPS-197 / SP800-38A: key 2b7e..4f3c, pt 6bc1..172a -> ct 3ad7..ef97 */
 static const uint8_t POR_KEY[16] =
     {0x2b,0x7e,0x15,0x16,0x28,0xae,0xd2,0xa6,0xab,0xf7,0x15,0x88,0x09,0xcf,0x4f,0x3c};
 static const uint8_t ST_PT[16] =
@@ -101,7 +84,6 @@ static const uint8_t ST_PT[16] =
 static const uint8_t ST_CT[16] =
     {0x3a,0xd7,0x7b,0xb4,0x0d,0x7a,0x36,0x60,0xa8,0x9e,0xca,0xf3,0x24,0x66,0xef,0x97};
 
-/*---------------------------------------------------------------- ana dongu */
 int main(void)
 {
     uint8_t buf[16], ct[16];
@@ -110,7 +92,6 @@ int main(void)
     trig_low();
     uart_init();
 
-    /* acilis self-test: acilis anahtariyla bilinen vektoru sifrele */
     aes_key_expansion(POR_KEY);
     aes_encrypt(ST_PT, ct);
     ok = 1;
@@ -128,9 +109,9 @@ int main(void)
         } else if (cmd == 'p') {
             for (i=0;i<16;i++) buf[i]=uart_getc();
             IRQ_OFF();
-            trig_high();                 /* <-- tetikleme penceresi basladi */
+            trig_high();
             aes_encrypt(buf, ct);
-            trig_low();                  /* <-- tetikleme penceresi bitti */
+            trig_low();
             IRQ_ON();
             for (i=0;i<16;i++) uart_putc(ct[i]);
         } else {

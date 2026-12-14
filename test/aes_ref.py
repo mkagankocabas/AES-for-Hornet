@@ -1,17 +1,7 @@
 #!/usr/bin/env python3
-"""
-Saf Python AES-128 referans modeli (harici kütüphane gerektirmez).
-
-RTL ile aynı veri düzenini kullanır:
-  128-bit sayı, byte 0 = bit [127:120]  (FIPS-197'deki in[0])
-  durum (state) sütun sütun: sütun c = bit [127-32c -: 32], üst byte = satır 0
-
-Hem test vektörü üretimi hem de karttaki UART testinde referans olarak kullanılır.
-"""
 
 
 def _build_sbox():
-    # GF(2^8) çarpımsal ters + afin dönüşüm ile S-box üretimi (FIPS-197 Bölüm 5.1.1)
     def gmul(a, b):
         p = 0
         for _ in range(8):
@@ -63,7 +53,6 @@ def sub_bytes(s):
 
 
 def shift_rows(s):
-    # s[r + 4c]  ->  çıkış[r + 4c] = giriş[r + 4((c + r) mod 4)]
     return [s[(i % 4) + 4 * (((i // 4) + (i % 4)) % 4)] for i in range(16)]
 
 
@@ -91,8 +80,6 @@ def next_round_key(k, rcon):
 
 
 def aes128_encrypt(key, pt, trace=None):
-    """key, pt: 128-bit int. Dönüş: 128-bit int şifreli metin.
-    trace verilirse her turun sonundaki durum listeye eklenir (dalga formu karşılaştırması için)."""
     k = _to_bytes(key)
     s = [a ^ b for a, b in zip(_to_bytes(pt), k)]
     if trace is not None:

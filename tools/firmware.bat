@@ -1,5 +1,4 @@
 @echo off
-REM C kodu -> firmware_image\aes_sca.elf / .dump / .map / .mem
 if not defined GBIN ( echo GCC yok: hazir firmware_image\aes_sca.mem kullaniliyor. & exit /b 0 )
 if not exist logs\sim mkdir logs\sim
 "%GBIN%gcc.exe" --version > logs\sim\firmware_build.log

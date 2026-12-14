@@ -1,16 +1,7 @@
 `timescale 1ns / 1ps
-// tb_hornet_aes_top.sv - GSTL HORNET-RV32IM + yazilim AES, kart tepe modulu testi
-//   Gercek 115200 baud, 100 MHz kart saati. PC'nin yaptigini yapar:
-//   B1 acilis 'R'   B2 'v'->'H'   B3 'k'->'K'   B4/B5 FIPS-197 ve SP800-38A vektorleri
-//   B6 gecersiz komut -> 'E'
-//   V* test/vectors.mem icindeki vektorler (her satir: anahtar pt ct), test/gen_vectors.py uretir.
-//      Ilk vektorun acik metni 0x2d ile biter; hemen arkasindan 'p' gelir. Orijinal
-//      loader_wb bu diziyi reset sanirdi, burada sifreleme surmeli.
-//   Her sifrelemede: tam 1 tetik darbesi, tetik sirasinda UART hatti bosta, JA1 = JA8.
-// Son satir: SIM_RESULT: PASS / FAIL
 module tb_hornet_aes_top;
 
-    localparam integer BIT_NS = 8680;        // PC tarafi: gercek 115200 baud
+    localparam integer BIT_NS = 8680;
     localparam integer NVEC   = 10;
 
     reg  clk = 1'b0, resetn = 1'b0, pc_tx = 1'b1;

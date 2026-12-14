@@ -23,9 +23,3 @@ Lab PC'si internetsizse repo zip'ini kopyala. Bitstream hazır; labda derleme ge
 Kılavuzdaki 40 µs'lik pencere (500 MS/s, 20 000 örnek) burada yetmez: 1. turun son üç S-box okuması dışarıda kalır.
 Pencereyi tetikten itibaren **en az 80 µs** yapın (500 MS/s'de 40 000 örnek). Bu, 1. turun tamamını kapsar.
 Süreler simülasyonda ölçüldü (`logs/sim/tur_zamanlari.txt`); kartta osiloskopla doğrulanmalı.
-
-## Labda teyit edilecekler
-
-- "Eski Hornet" bu repo mu? ([HORNET_KAYNAGI.md](HORNET_KAYNAGI.md))
-- Ölçüm kablosu JA8'de mi?
-- İz sayısı ve kaç farklı anahtar gerektiği.

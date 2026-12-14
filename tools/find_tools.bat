@@ -1,5 +1,4 @@
 @echo off
-REM GCC ve VIVADO degiskenlerini ayarlar (Vivado/Vitis kurulumu icindekiler yeterli)
 set "VIVADO="
 set "GBIN="
 for /d %%D in ("C:\AMDDesignTools\*" "C:\Xilinx\Vitis\*" "C:\Xilinx\*") do if exist "%%~D\gnu\riscv\nt\bin\riscv64-unknown-elf-gcc.exe" set "GBIN=%%~D\gnu\riscv\nt\bin\riscv64-unknown-elf-"

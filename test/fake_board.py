@@ -1,16 +1,4 @@
 #!/usr/bin/env python3
-"""fake_board.py - kart OLMADAN Python toplama scriptini denemek icin sanal Hornet.
-
-Firmware'in UART protokolunu (aes_sca_main.c) birebir taklit eder ve bir sanal
-seri port (pty) acar. AES'i test/aes_ref.py ile hesaplar. Yalnizca Linux/macOS.
-
-    python3 test/fake_board.py            # ekrana /dev/pts/N yazar
-    python3 test/aes_collect.py --port /dev/pts/N --n 200
-
-Bu bir KURU CALISTIRMA (dry run) aracidir: Python tarafinin protokolu, loglari ve
-.npz cikisini dogrular. Kartin dogrulugunu gostermez; o is xsim/Verilator
-simulasyonlari ve labdaki gercek calistirmanin isidir.
-"""
 import os, pty, sys, tty
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from aes_ref import aes128_encrypt
@@ -30,7 +18,7 @@ def main():
         return b
 
     key = POR_KEY
-    os.write(master, b"R")              # acilis self-test gecti
+    os.write(master, b"R")
     while True:
         cmd = rd(1)
         if cmd == b"v":

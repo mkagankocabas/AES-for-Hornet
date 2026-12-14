@@ -1,37 +1,22 @@
 `timescale 1ns/1ps
-// hornet_aes_top.v - Nexys 4 DDR: GSTL HORNET-RV32IM + gomulu yazilim AES-128
-//
-// GSTL-ITU/HORNET-RV32IM Vivado/src/fpga_top.v dosyasindan turetildi. Farklar:
-//   1. loader_wb (UART bootloader) YOK. Sebep: loader, UART'ta art arda '-' (0x2d) ve
-//      'p' (0x70) gorunce islemciyi resetler. Rastgele acik metnin son bayti 0x2d olup
-//      ardindan yeni 'p' komutu gelirse (yaklasik 256 izde 1) toplama ortasinda reset olur.
-//      Program zaten bitstream'e gomulu oldugu icin loader'a gerek yok.
-//   2. Clocking Wizard IP yerine ayni isi yapan MMCME2_BASE (100 MHz -> 10 MHz).
-//   3. UART RX girisine 2 kademeli senkronizor, tamamen senkron reset.
-//   4. Bellek 64 KB, MEM_INIT ile baslatilir.
-// Adres haritasi, cekirdek ve cevre birimleri orijinaliyle aynidir.
-//
-// 0x1000_0000  bellek (komut + veri)     0x2000_8000  mtime / mtimecmp
-// 0x2000_8010  UART (115200 8N1)         0x2000_8020  GPIO bit 0 = tetik
 module hornet_aes_top #(
     parameter MEM_INIT     = "aes_sca.mem",
     parameter SYS_CLK_FREQ = 10000000,
     parameter BAUD         = 115200
 ) (
     input  wire M100_clk_i,
-    input  wire rst_ni,       // CPU_RESET dugmesi, aktif dusuk
+    input  wire rst_ni,
     input  wire rx_i,
     output wire tx_o,
-    output wire trigger,      // PMOD JA8 (GSTL pini)
-    output wire trigger_ja1,  // ayni sinyal, PMOD JA1
-    output wire led0          // ayni sinyal, gozle kontrol
+    output wire trigger,
+    output wire trigger_ja1,
+    output wire led0
 );
 
-// ---------------------------------------------------------------- saat 10 MHz
 wire clk_fb, clk_mmcm, clk_i, locked;
 MMCME2_BASE #(
     .CLKIN1_PERIOD(10.0), .CLKFBOUT_MULT_F(10.0), .DIVCLK_DIVIDE(1),
-    .CLKOUT0_DIVIDE_F(100.0)                       // VCO 1000 MHz / 100 = 10 MHz
+    .CLKOUT0_DIVIDE_F(100.0)
 ) u_mmcm (
     .CLKIN1(M100_clk_i), .CLKFBIN(clk_fb), .CLKFBOUT(clk_fb),
     .CLKOUT0(clk_mmcm), .LOCKED(locked), .PWRDWN(1'b0), .RST(1'b0),
@@ -39,18 +24,15 @@ MMCME2_BASE #(
     .CLKOUT3(), .CLKOUT3B(), .CLKOUT4(), .CLKOUT5(), .CLKOUT6());
 BUFG u_bufg (.I(clk_mmcm), .O(clk_i));
 
-// ---------------------------------------------------------------- reset ve RX senkronizasyonu
 wire arst_n = rst_ni & locked;
 (* ASYNC_REG = "TRUE" *) reg [2:0] rst_sr = 3'b000;
-// Tamamen senkron: dugmeye basilinca BRAM adresi saat ortasinda degisip icerigi bozmasin (DRC REQP-1839)
 always @(posedge clk_i) rst_sr <= {rst_sr[1:0], arst_n};
 wire reset = rst_sr[2];
 
 (* ASYNC_REG = "TRUE" *) reg [1:0] rx_sr = 2'b11;
 always @(posedge clk_i) rx_sr <= {rx_sr[0], rx_i};
 
-// ---------------------------------------------------------------- Wishbone
-localparam NS = 5;      // 0: komut, 1: veri bellegi, 2: mtime, 3: uart, 4: gpio
+localparam NS = 5;
 
 wire        d_cyc, d_stb, d_we;
 wire [31:0] d_adr, d_dat;

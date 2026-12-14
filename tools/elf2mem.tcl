@@ -1,5 +1,3 @@
-# elf2mem.tcl - ELF PT_LOAD bolutleri -> $readmemh (64 KB, taban 0x1000_0000)
-#   vivado/tclsh: source tools/elf2mem.tcl  (argv: giris.elf cikis.mem)
 lassign $argv elf out
 set base 0x10000000
 set size 0x10000

@@ -4,9 +4,6 @@ Bu repodaki işlemci, GSTL'in herkese açık **eski** Hornet'idir (RV32IM, Wishb
 [GSTL-ITU/HORNET-RV32IM](https://github.com/GSTL-ITU/HORNET-RV32IM), commit
 `226263872718bf2f1f511186cb3fe93b82d77155` (25.03.2026), `Vivado/src/`. README'si MIT lisansı belirtiyor.
 
-> **Varsayım:** toplantıda "eski olan kullanılacak" denen Hornet'in bu repo olduğu kabul edildi
-> (yeni olan: gizli `HORNET-RV32IMF`). Labda teyit edilmeli.
-
 ## `rtl/hornet/`: orijinal dosyalar
 
 20 dosya olduğu gibi kopyalandı. **Tek değişiklik** `memory_2rw_wb.v` içinde: `MEM_INIT` parametresi

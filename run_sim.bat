@@ -1,5 +1,4 @@
 @echo off
-REM Firmware derleme + Vivado xsim. Sonuc: logs\sim\simulate.log
 setlocal
 set RC=0
 cd /d "%~dp0"

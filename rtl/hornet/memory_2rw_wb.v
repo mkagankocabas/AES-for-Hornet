@@ -30,7 +30,7 @@ parameter NUM_WMASKS = 4 ;
 parameter DATA_WIDTH = 32 ;
 parameter ADDR_WIDTH = 9 ;
 parameter RAM_DEPTH = 1 << ADDR_WIDTH;
-parameter MEM_INIT = ""; // AI-for-SCA: program imaji ($readmemh), bos ise yuklenmez
+parameter MEM_INIT = "";
 
 wire clk0; // clock
 wire cs0; // active low chip select
@@ -87,7 +87,6 @@ assign port1_wb_err_o = 1'b0;
 
 
 
-// AI-for-SCA: program bitstream icine gomulur
 initial if (MEM_INIT != "") $readmemh(MEM_INIT, mem);
 
 `ifdef FPGA_READMEM
