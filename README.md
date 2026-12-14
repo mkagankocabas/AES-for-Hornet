@@ -6,6 +6,8 @@ Hornet RISC-V işlemcisinde (RV32IM, 10 MHz) çalışan yazılım AES-128, güç
   - blok diyagramları, bellek haritası, derleme akışı: [`sistem/blok_diyagramlari.md`](sistem/blok_diyagramlari.md)
 - `test/`: simülasyon, FPGA raporları, Python ve MATLAB tarafı
 
+Her klasörde içindeki dosyaları anlatan bir README var.
+
 ## Lab'da
 
 1. Repoyu klonla.
