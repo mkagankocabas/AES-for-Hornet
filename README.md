@@ -8,29 +8,6 @@ Hornet RISC-V işlemcisinde (RV32IM, 10 MHz) çalışan yazılım AES-128, güç
 
 Her klasörde içindeki dosyaları anlatan bir README var.
 
-## Lab'da
-
-1. Repoyu klonla.
-2. Bitstream'i yükle: `vivado -mode batch -source sistem/fpga/program.tcl`
-   (ya da Hardware Manager → Program Device → `sistem/fpga/hornet_aes.bit`)
-3. Kartı kontrol et: `python test/python/aes_collect.py --port COM6 --n 100` → `SONUC: PASS`
-4. Ölçüm: `test/matlab/aes_capture.m` içindeki ayarları (COM portu, osiloskop adresi/tipi, kanal) düzelt, çalıştır.
-   Çıktılar `test/matlab/loglar/<tarih>/` altına: `run.log`, `traces.csv`, `izler.mat`.
-
-Osiloskop: trigger JA1 (C17), yükselen kenar. Trigger süresi 505.7 µs (tüm AES). 1. tur S-box okumaları trigger'dan sonra 28.4 – 41.9 µs arası (`test/simulasyon/tur_zamanlari.txt`).
-
-UART protokolü (115200 8N1): açılışta `R` (self-test geçti), `v` → `H`, `k` + 16 bayt key → `K`, `p` + 16 bayt plaintext → 16 bayt ciphertext (trigger sadece şifreleme süresince yüksek).
-
-## Yeniden üretmek
-
-| | komut |
-|---|---|
-| program (`.elf`, `.mem`) | `cd sistem/sw && make` (riscv64-unknown-elf-gcc) |
-| xsim simülasyonu | `vivado -mode batch -source sistem/fpga/simulate.tcl` |
-| bitstream + raporlar | `vivado -mode batch -source sistem/fpga/build.tcl` |
-| kartsız Python testi | `python3 test/simulasyon/cosim/run_cosim.py --n 1000` (Linux/WSL, Verilator) |
-
-Program bitstream'in içine gömülü, C kodu değişirse önce `make` sonra `build.tcl`.
 
 ## Durum
 
