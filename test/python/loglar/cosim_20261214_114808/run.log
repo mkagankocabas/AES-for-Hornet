@@ -1,0 +1,7 @@
+aes_collect.py  2026-12-14 11:48:08
+port=/dev/pts/0 baud=115200 n=1000 key=2b7e151628aed2a6abf7158809cf4f3c out=test/python/loglar/cosim_20261214_114808/dataset.npz
+ping 'v' -> b'H' OK
+key  'k' -> b'K' OK
+1000 iz, 0 hata, 8.7 s
+SONUC: PASS
+log klasoru: test/python/loglar/cosim_20261214_114808

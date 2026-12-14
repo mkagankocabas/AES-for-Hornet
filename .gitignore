@@ -6,3 +6,5 @@ vivado/
 sistem/firmware/*.bin
 __pycache__/
 *.npz
+test/simulasyon/cosim/obj_dir/
+*.mat

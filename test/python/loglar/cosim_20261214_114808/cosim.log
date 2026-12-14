@@ -1,0 +1,7 @@
+hornet_aes_top Verilator cosim, 10 MHz, UART 115200, pty /dev/pts/0
+simulasyon: 36057217 cevrim (3.606 s kart zamani), 9.1 s gercek zaman
+UART: PC->kart 17018 bayt, kart->PC 16004 bayt
+tetik: 1000 darbe, genislik 505.7 - 505.7 us
+tetik sirasinda UART hareketi: 0 cevrim
+hata: 0
+COSIM_RESULT: PASS
