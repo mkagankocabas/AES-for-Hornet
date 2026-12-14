@@ -1,10 +1,8 @@
-build/
 vivado/
 .Xil/
 *.jou
-*.backup.*
-vivado_pid*.str
+*.log
+!test/**/*.log
+sistem/firmware/*.bin
 __pycache__/
-*.pyc
 *.npz
-retry_open_fs.log

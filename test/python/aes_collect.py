@@ -20,11 +20,10 @@ def main():
     ap.add_argument("--n", type=int, default=1000)
     ap.add_argument("--key", default=KEY_DEFAULT)
     ap.add_argument("--out", default="aes_riscv_dataset.npz")
-    ap.add_argument("--logdir", default=None, help="varsayilan: logs/python/<tarih_saat>")
+    ap.add_argument("--logdir", default=None, help="varsayilan: loglar/<tarih_saat>")
     a=ap.parse_args()
 
-    root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    logdir=a.logdir or os.path.join(root,"logs","python",time.strftime("%Y%m%d_%H%M%S"))
+    logdir=a.logdir or os.path.join(os.path.dirname(os.path.abspath(__file__)),"loglar",time.strftime("%Y%m%d_%H%M%S"))
     os.makedirs(logdir, exist_ok=True)
     runlog=open(os.path.join(logdir,"run.log"),"w",encoding="utf-8")
     csv=open(os.path.join(logdir,"traces.csv"),"w",encoding="utf-8")

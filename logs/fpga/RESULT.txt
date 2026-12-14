@@ -1,5 +1,0 @@
-bitstream : bitstream/hornet_aes.bit
-WNS setup : 34.046 ns
-WHS hold  : 0.038 ns
-Vivado    : 2026.1
-tarih     : 2026-12-14 10:16

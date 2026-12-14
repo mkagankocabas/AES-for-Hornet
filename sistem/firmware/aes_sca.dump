@@ -1,5 +1,5 @@
 
-firmware_image/aes_sca.elf:     file format elf32-littleriscv
+../firmware/aes_sca.elf:     file format elf32-littleriscv
 
 
 Disassembly of section .text:

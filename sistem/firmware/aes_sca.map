@@ -1,0 +1,130 @@
+
+Discarded input sections
+
+ .comment       0x00000000       0x13 C:\Users\MKKOMEN3\AppData\Local\Temp\cckVGChW.o
+ .comment       0x00000000       0x13 C:\Users\MKKOMEN3\AppData\Local\Temp\ccAb0tOi.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+RAM              0x10000000         0x00010000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD C:\Users\MKKOMEN3\AppData\Local\Temp\ccEflVqB.o
+LOAD C:\Users\MKKOMEN3\AppData\Local\Temp\cckVGChW.o
+LOAD C:\Users\MKKOMEN3\AppData\Local\Temp\ccAb0tOi.o
+LOAD C:/AMDDesignTools/2026.1/gnu/riscv/nt/bin//../riscv32-xilinx-elf/usr/lib/rv32im/ilp32\libgcc.a
+
+.text           0x10000000      0x7c4
+ *(.init)
+ .init          0x10000000      0x138 C:\Users\MKKOMEN3\AppData\Local\Temp\ccEflVqB.o
+                0x10000000                _start
+ *(.text .text.*)
+ .text          0x10000138        0x0 C:\Users\MKKOMEN3\AppData\Local\Temp\ccEflVqB.o
+ .text          0x10000138      0x478 C:\Users\MKKOMEN3\AppData\Local\Temp\cckVGChW.o
+ .text.startup  0x100005b0      0x150 C:\Users\MKKOMEN3\AppData\Local\Temp\cckVGChW.o
+                0x100005b0                main
+ .text          0x10000700       0xc4 C:\Users\MKKOMEN3\AppData\Local\Temp\ccAb0tOi.o
+                0x10000700                uart_rx_isr
+                0x10000764                uart_init
+                0x10000774                uart_putc
+                0x1000079c                uart_getc
+
+.rodata         0x100007c4      0x13c
+                0x100007c4                        . = ALIGN (0x4)
+ *(.rodata .rodata.* .srodata .srodata.*)
+ .rodata        0x100007c4      0x13c C:\Users\MKKOMEN3\AppData\Local\Temp\cckVGChW.o
+
+.rela.dyn       0x10000900        0x0
+ .rela.init     0x10000900        0x0 C:\Users\MKKOMEN3\AppData\Local\Temp\ccEflVqB.o
+
+.data           0x10000900        0x0
+                0x10000900                        . = ALIGN (0x4)
+                0x10001100                        __global_pointer$ = (. + 0x800)
+ *(.data .data.* .sdata .sdata.*)
+ .data          0x10000900        0x0 C:\Users\MKKOMEN3\AppData\Local\Temp\ccEflVqB.o
+ .data          0x10000900        0x0 C:\Users\MKKOMEN3\AppData\Local\Temp\cckVGChW.o
+ .data          0x10000900        0x0 C:\Users\MKKOMEN3\AppData\Local\Temp\ccAb0tOi.o
+
+.bss            0x10000900       0xf8
+                0x10000900                        . = ALIGN (0x4)
+                0x10000900                        __bss_start = .
+ *(.sbss .sbss.* .bss .bss.* COMMON)
+ .bss           0x10000900        0x0 C:\Users\MKKOMEN3\AppData\Local\Temp\ccEflVqB.o
+ .bss           0x10000900       0xb0 C:\Users\MKKOMEN3\AppData\Local\Temp\cckVGChW.o
+ .bss           0x100009b0       0x40 C:\Users\MKKOMEN3\AppData\Local\Temp\ccAb0tOi.o
+ .sbss          0x100009f0        0x8 C:\Users\MKKOMEN3\AppData\Local\Temp\ccAb0tOi.o
+                0x100009f8                        . = ALIGN (0x4)
+                0x100009f8                        __bss_end = .
+                0x10010000                        __stack_top = (ORIGIN (RAM) + LENGTH (RAM))
+                0x00000001                        ASSERT (((__bss_end + 0x1000) <= __stack_top), bellek yetersiz)
+
+/DISCARD/
+ *(.eh_frame .eh_frame_hdr .comment .note .note.*)
+OUTPUT(../firmware/aes_sca.elf elf32-littleriscv)
+
+.riscv.attributes
+                0x00000000       0x37
+ .riscv.attributes
+                0x00000000       0x35 C:\Users\MKKOMEN3\AppData\Local\Temp\ccEflVqB.o
+ .riscv.attributes
+                0x00000035       0x37 C:\Users\MKKOMEN3\AppData\Local\Temp\cckVGChW.o
+ .riscv.attributes
+                0x0000006c       0x37 C:\Users\MKKOMEN3\AppData\Local\Temp\ccAb0tOi.o
+
+.debug_line     0x00000000      0xece
+ .debug_line    0x00000000       0x9e C:\Users\MKKOMEN3\AppData\Local\Temp\ccEflVqB.o
+ .debug_line    0x0000009e      0xc6c C:\Users\MKKOMEN3\AppData\Local\Temp\cckVGChW.o
+ .debug_line    0x00000d0a      0x1c4 C:\Users\MKKOMEN3\AppData\Local\Temp\ccAb0tOi.o
+
+.debug_line_str
+                0x00000000       0xdf
+ .debug_line_str
+                0x00000000       0xdf C:\Users\MKKOMEN3\AppData\Local\Temp\ccEflVqB.o
+                                 0x36 (size before relaxing)
+ .debug_line_str
+                0x000000df      0x11e C:\Users\MKKOMEN3\AppData\Local\Temp\cckVGChW.o
+ .debug_line_str
+                0x000000df       0xfa C:\Users\MKKOMEN3\AppData\Local\Temp\ccAb0tOi.o
+
+.debug_info     0x00000000      0x7f0
+ .debug_info    0x00000000       0x25 C:\Users\MKKOMEN3\AppData\Local\Temp\ccEflVqB.o
+ .debug_info    0x00000025      0x660 C:\Users\MKKOMEN3\AppData\Local\Temp\cckVGChW.o
+ .debug_info    0x00000685      0x16b C:\Users\MKKOMEN3\AppData\Local\Temp\ccAb0tOi.o
+
+.debug_abbrev   0x00000000      0x385
+ .debug_abbrev  0x00000000       0x14 C:\Users\MKKOMEN3\AppData\Local\Temp\ccEflVqB.o
+ .debug_abbrev  0x00000014      0x273 C:\Users\MKKOMEN3\AppData\Local\Temp\cckVGChW.o
+ .debug_abbrev  0x00000287       0xfe C:\Users\MKKOMEN3\AppData\Local\Temp\ccAb0tOi.o
+
+.debug_aranges  0x00000000       0x68
+ .debug_aranges
+                0x00000000       0x20 C:\Users\MKKOMEN3\AppData\Local\Temp\ccEflVqB.o
+ .debug_aranges
+                0x00000020       0x28 C:\Users\MKKOMEN3\AppData\Local\Temp\cckVGChW.o
+ .debug_aranges
+                0x00000048       0x20 C:\Users\MKKOMEN3\AppData\Local\Temp\ccAb0tOi.o
+
+.debug_str      0x00000000      0x207
+ .debug_str     0x00000000      0x207 C:\Users\MKKOMEN3\AppData\Local\Temp\ccEflVqB.o
+                                 0x44 (size before relaxing)
+ .debug_str     0x00000207      0x1d6 C:\Users\MKKOMEN3\AppData\Local\Temp\cckVGChW.o
+ .debug_str     0x00000207      0x15f C:\Users\MKKOMEN3\AppData\Local\Temp\ccAb0tOi.o
+
+.debug_loclists
+                0x00000000      0x3c2
+ .debug_loclists
+                0x00000000      0x38b C:\Users\MKKOMEN3\AppData\Local\Temp\cckVGChW.o
+ .debug_loclists
+                0x0000038b       0x37 C:\Users\MKKOMEN3\AppData\Local\Temp\ccAb0tOi.o
+
+.debug_rnglists
+                0x00000000       0xdb
+ .debug_rnglists
+                0x00000000       0xdb C:\Users\MKKOMEN3\AppData\Local\Temp\cckVGChW.o
+
+.debug_frame    0x00000000      0x130
+ .debug_frame   0x00000000       0xc0 C:\Users\MKKOMEN3\AppData\Local\Temp\cckVGChW.o
+ .debug_frame   0x000000c0       0x70 C:\Users\MKKOMEN3\AppData\Local\Temp\ccAb0tOi.o
