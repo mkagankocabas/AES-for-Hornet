@@ -9,8 +9,8 @@ INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detect
 # SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
 # IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
 # SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
-# Start of session at: Mon Dec 14 10:13:35 2026
-# Process ID         : 16684
+# Start of session at: Mon Dec 14 12:17:51 2026
+# Process ID         : 11368
 # Current directory  : C:/Users/MKKOMEN3/Desktop/AI-for-SCA/vivado/hornet_aes.runs/synth_1
 # Command line       : vivado.exe -log hornet_aes_top.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source hornet_aes_top.tcl
 # Log file           : C:/Users/MKKOMEN3/Desktop/AI-for-SCA/vivado/hornet_aes.runs/synth_1/hornet_aes_top.vds
@@ -25,14 +25,14 @@ INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detect
 # Host memory        : 33342 MB
 # Swap memory        : 2147 MB
 # Total Virtual      : 35489 MB
-# Available Virtual  : 22032 MB
+# Available Virtual  : 21797 MB
 #-----------------------------------------------------------
 
 ****** Vivado v2026.1 (64-bit)
   **** SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
   **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
   **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
-  **** Start of session at: Mon Dec 14 10:13:35 2026
+  **** Start of session at: Mon Dec 14 12:17:51 2026
     ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
     ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 
@@ -45,13 +45,13 @@ INFO: [Device 21-403] Loading part xc7a100tcsg324-1
 INFO: [Designutils 20-5008] Incremental synthesis strategy default
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 22832
+INFO: [Synth 8-7075] Helper process launched with PID 9784
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 1483.039 ; gain = 577.867
+Starting RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 1484.148 ; gain = 578.863
 ---------------------------------------------------------------------------------
-WARNING: [Synth 8-11065] parameter 'STAND_BY' becomes localparam in 'csr_unit' with formal parameter declaration list [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/csr_unit.v:45]
-WARNING: [Synth 8-11065] parameter 'S1' becomes localparam in 'csr_unit' with formal parameter declaration list [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/csr_unit.v:46]
-INFO: [Synth 8-6157] synthesizing module 'hornet_aes_top' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/soc/hornet_aes_top.v:16]
+WARNING: [Synth 8-11065] parameter 'STAND_BY' becomes localparam in 'csr_unit' with formal parameter declaration list [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/csr_unit.v:45]
+WARNING: [Synth 8-11065] parameter 'S1' becomes localparam in 'csr_unit' with formal parameter declaration list [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/csr_unit.v:46]
+INFO: [Synth 8-6157] synthesizing module 'hornet_aes_top' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet_aes_top.v:2]
 INFO: [Synth 8-6157] synthesizing module 'MMCME2_BASE' [C:/AMDDesignTools/2026.1/Vivado/scripts/rt/data/unisim_comp.v:95844]
 	Parameter CLKFBOUT_MULT_F bound to: 1.000000e+01 - type: double 
 	Parameter CLKIN1_PERIOD bound to: 1.000000e+01 - type: double 
@@ -60,87 +60,87 @@ INFO: [Synth 8-6157] synthesizing module 'MMCME2_BASE' [C:/AMDDesignTools/2026.1
 INFO: [Synth 8-6155] done synthesizing module 'MMCME2_BASE' (0#1) [C:/AMDDesignTools/2026.1/Vivado/scripts/rt/data/unisim_comp.v:95844]
 INFO: [Synth 8-6157] synthesizing module 'BUFG' [C:/AMDDesignTools/2026.1/Vivado/scripts/rt/data/unisim_comp.v:2678]
 INFO: [Synth 8-6155] done synthesizing module 'BUFG' (0#1) [C:/AMDDesignTools/2026.1/Vivado/scripts/rt/data/unisim_comp.v:2678]
-INFO: [Synth 8-6157] synthesizing module 'core_wb' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/core_wb.v:3]
+INFO: [Synth 8-6157] synthesizing module 'core_wb' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/core_wb.v:3]
 	Parameter reset_vector bound to: 268435456 - type: integer 
-INFO: [Synth 8-6157] synthesizing module 'core' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/core.v:1]
+INFO: [Synth 8-6157] synthesizing module 'core' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/core.v:1]
 	Parameter reset_vector bound to: 268435456 - type: integer 
-INFO: [Synth 8-6157] synthesizing module 'csr_unit' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/csr_unit.v:17]
+INFO: [Synth 8-6157] synthesizing module 'csr_unit' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/csr_unit.v:17]
 	Parameter reset_vector bound to: 268435456 - type: integer 
-INFO: [Synth 8-155] case statement is not full and has no default [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/csr_unit.v:361]
-INFO: [Synth 8-6155] done synthesizing module 'csr_unit' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/csr_unit.v:17]
-INFO: [Synth 8-6157] synthesizing module 'control_unit' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/control_unit.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'control_unit' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/control_unit.v:6]
-INFO: [Synth 8-6157] synthesizing module 'imm_decoder' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/imm_decoder.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'imm_decoder' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/imm_decoder.v:6]
-INFO: [Synth 8-6157] synthesizing module 'MULDIV_top' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/MULDIV_top.v:1]
-INFO: [Synth 8-6157] synthesizing module 'MULDIV_ctrl' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/MULDIV_ctrl.v:1]
-INFO: [Synth 8-6155] done synthesizing module 'MULDIV_ctrl' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/MULDIV_ctrl.v:1]
-INFO: [Synth 8-6157] synthesizing module 'MULDIV_in' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/MULDIV_in.v:1]
-INFO: [Synth 8-6155] done synthesizing module 'MULDIV_in' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/MULDIV_in.v:1]
-INFO: [Synth 8-6157] synthesizing module 'multiplier_32' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/multiplier_32.v:1]
-INFO: [Synth 8-6157] synthesizing module 'multiplier_8' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/multiplier_32.v:156]
-INFO: [Synth 8-6155] done synthesizing module 'multiplier_8' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/multiplier_32.v:156]
-INFO: [Synth 8-6155] done synthesizing module 'multiplier_32' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/multiplier_32.v:1]
-INFO: [Synth 8-6157] synthesizing module 'divider_32' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/divider_32.v:1]
-INFO: [Synth 8-6157] synthesizing module 'div_control' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/divider_32.v:104]
-INFO: [Synth 8-226] default block is never used [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/divider_32.v:146]
-INFO: [Synth 8-6155] done synthesizing module 'div_control' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/divider_32.v:104]
-INFO: [Synth 8-6157] synthesizing module 'div_block' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/divider_32.v:92]
-INFO: [Synth 8-6157] synthesizing module 'div_array' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/divider_32.v:73]
-INFO: [Synth 8-6155] done synthesizing module 'div_array' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/divider_32.v:73]
-INFO: [Synth 8-6155] done synthesizing module 'div_block' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/divider_32.v:92]
-INFO: [Synth 8-6155] done synthesizing module 'divider_32' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/divider_32.v:1]
-INFO: [Synth 8-6157] synthesizing module 'MULout' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/MULout.v:1]
-INFO: [Synth 8-6155] done synthesizing module 'MULout' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/MULout.v:1]
-INFO: [Synth 8-6157] synthesizing module 'DIVout' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/DIVout.v:1]
-INFO: [Synth 8-6155] done synthesizing module 'DIVout' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/DIVout.v:1]
-INFO: [Synth 8-6155] done synthesizing module 'MULDIV_top' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/MULDIV_top.v:1]
-INFO: [Synth 8-6157] synthesizing module 'hazard_detection_unit' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/hazard_detection_unit.v:7]
-INFO: [Synth 8-6155] done synthesizing module 'hazard_detection_unit' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/hazard_detection_unit.v:7]
-INFO: [Synth 8-6157] synthesizing module 'forwarding_unit' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/forwarding_unit.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'forwarding_unit' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/forwarding_unit.v:9]
-INFO: [Synth 8-6157] synthesizing module 'ALU' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/ALU.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'ALU' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/ALU.v:6]
-INFO: [Synth 8-6157] synthesizing module 'load_store_unit' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/load_store_unit.v:1]
-INFO: [Synth 8-6155] done synthesizing module 'load_store_unit' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/load_store_unit.v:1]
-INFO: [Synth 8-6155] done synthesizing module 'core' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/core.v:1]
-INFO: [Synth 8-6155] done synthesizing module 'core_wb' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/core_wb.v:3]
-INFO: [Synth 8-6157] synthesizing module 'memory_2rw_wb' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/memory_2rw_wb.v:2]
+INFO: [Synth 8-155] case statement is not full and has no default [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/csr_unit.v:361]
+INFO: [Synth 8-6155] done synthesizing module 'csr_unit' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/csr_unit.v:17]
+INFO: [Synth 8-6157] synthesizing module 'control_unit' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/control_unit.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'control_unit' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/control_unit.v:6]
+INFO: [Synth 8-6157] synthesizing module 'imm_decoder' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/imm_decoder.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'imm_decoder' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/imm_decoder.v:6]
+INFO: [Synth 8-6157] synthesizing module 'MULDIV_top' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/MULDIV_top.v:1]
+INFO: [Synth 8-6157] synthesizing module 'MULDIV_ctrl' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/MULDIV_ctrl.v:1]
+INFO: [Synth 8-6155] done synthesizing module 'MULDIV_ctrl' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/MULDIV_ctrl.v:1]
+INFO: [Synth 8-6157] synthesizing module 'MULDIV_in' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/MULDIV_in.v:1]
+INFO: [Synth 8-6155] done synthesizing module 'MULDIV_in' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/MULDIV_in.v:1]
+INFO: [Synth 8-6157] synthesizing module 'multiplier_32' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/multiplier_32.v:1]
+INFO: [Synth 8-6157] synthesizing module 'multiplier_8' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/multiplier_32.v:156]
+INFO: [Synth 8-6155] done synthesizing module 'multiplier_8' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/multiplier_32.v:156]
+INFO: [Synth 8-6155] done synthesizing module 'multiplier_32' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/multiplier_32.v:1]
+INFO: [Synth 8-6157] synthesizing module 'divider_32' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/divider_32.v:1]
+INFO: [Synth 8-6157] synthesizing module 'div_control' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/divider_32.v:104]
+INFO: [Synth 8-226] default block is never used [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/divider_32.v:146]
+INFO: [Synth 8-6155] done synthesizing module 'div_control' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/divider_32.v:104]
+INFO: [Synth 8-6157] synthesizing module 'div_block' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/divider_32.v:92]
+INFO: [Synth 8-6157] synthesizing module 'div_array' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/divider_32.v:73]
+INFO: [Synth 8-6155] done synthesizing module 'div_array' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/divider_32.v:73]
+INFO: [Synth 8-6155] done synthesizing module 'div_block' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/divider_32.v:92]
+INFO: [Synth 8-6155] done synthesizing module 'divider_32' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/divider_32.v:1]
+INFO: [Synth 8-6157] synthesizing module 'MULout' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/MULout.v:1]
+INFO: [Synth 8-6155] done synthesizing module 'MULout' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/MULout.v:1]
+INFO: [Synth 8-6157] synthesizing module 'DIVout' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/DIVout.v:1]
+INFO: [Synth 8-6155] done synthesizing module 'DIVout' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/DIVout.v:1]
+INFO: [Synth 8-6155] done synthesizing module 'MULDIV_top' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/MULDIV_top.v:1]
+INFO: [Synth 8-6157] synthesizing module 'hazard_detection_unit' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/hazard_detection_unit.v:7]
+INFO: [Synth 8-6155] done synthesizing module 'hazard_detection_unit' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/hazard_detection_unit.v:7]
+INFO: [Synth 8-6157] synthesizing module 'forwarding_unit' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/forwarding_unit.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'forwarding_unit' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/forwarding_unit.v:9]
+INFO: [Synth 8-6157] synthesizing module 'ALU' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/ALU.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'ALU' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/ALU.v:6]
+INFO: [Synth 8-6157] synthesizing module 'load_store_unit' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/load_store_unit.v:1]
+INFO: [Synth 8-6155] done synthesizing module 'load_store_unit' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/load_store_unit.v:1]
+INFO: [Synth 8-6155] done synthesizing module 'core' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/core.v:1]
+INFO: [Synth 8-6155] done synthesizing module 'core_wb' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/core_wb.v:3]
+INFO: [Synth 8-6157] synthesizing module 'memory_2rw_wb' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/memory_2rw_wb.v:2]
 	Parameter ADDR_WIDTH bound to: 14 - type: integer 
 	Parameter MEM_INIT bound to: aes_sca.mem - type: string 
-INFO: [Synth 8-3876] $readmem data file 'aes_sca.mem' is read successfully [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/memory_2rw_wb.v:91]
-INFO: [Synth 8-6155] done synthesizing module 'memory_2rw_wb' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/memory_2rw_wb.v:2]
-INFO: [Synth 8-6157] synthesizing module 'mtime_registers_wb' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/mtime_registers_wb.v:3]
+INFO: [Synth 8-3876] $readmem data file 'aes_sca.mem' is read successfully [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/memory_2rw_wb.v:90]
+INFO: [Synth 8-6155] done synthesizing module 'memory_2rw_wb' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/memory_2rw_wb.v:2]
+INFO: [Synth 8-6157] synthesizing module 'mtime_registers_wb' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/mtime_registers_wb.v:3]
 	Parameter mtime_adr bound to: 536903680 - type: integer 
 	Parameter mtimecmp_adr bound to: 536903688 - type: integer 
-INFO: [Synth 8-6155] done synthesizing module 'mtime_registers_wb' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/mtime_registers_wb.v:3]
-INFO: [Synth 8-6157] synthesizing module 'uart_wb' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/uart_wb.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'mtime_registers_wb' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/mtime_registers_wb.v:3]
+INFO: [Synth 8-6157] synthesizing module 'uart_wb' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/uart_wb.v:3]
 	Parameter SYS_CLK_FREQ bound to: 10000000 - type: integer 
 	Parameter BAUD bound to: 115200 - type: integer 
-INFO: [Synth 8-6157] synthesizing module 'UART_TX' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/uart_wb.v:100]
+INFO: [Synth 8-6157] synthesizing module 'UART_TX' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/uart_wb.v:100]
 	Parameter CLKS_PER_BIT bound to: 86 - type: integer 
-INFO: [Synth 8-6155] done synthesizing module 'UART_TX' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/uart_wb.v:100]
-INFO: [Synth 8-6157] synthesizing module 'UART_RX' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/uart_wb.v:252]
+INFO: [Synth 8-6155] done synthesizing module 'UART_TX' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/uart_wb.v:100]
+INFO: [Synth 8-6157] synthesizing module 'UART_RX' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/uart_wb.v:252]
 	Parameter CLKS_PER_BIT bound to: 86 - type: integer 
-INFO: [Synth 8-6155] done synthesizing module 'UART_RX' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/uart_wb.v:252]
-INFO: [Synth 8-6155] done synthesizing module 'uart_wb' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/uart_wb.v:3]
-INFO: [Synth 8-6157] synthesizing module 'gpio_wb' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/gpio_wb.v:23]
-INFO: [Synth 8-6155] done synthesizing module 'gpio_wb' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/gpio_wb.v:23]
-INFO: [Synth 8-6155] done synthesizing module 'hornet_aes_top' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/soc/hornet_aes_top.v:16]
-WARNING: [Synth 8-6014] Unused sequential element IDEX_preg_data2_sel_reg was removed.  [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/core.v:429]
-WARNING: [Synth 8-6014] Unused sequential element IDEX_preg_data1_sel_reg was removed.  [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/core.v:429]
-WARNING: [Synth 8-6014] Unused sequential element MEMWB_preg_mem_reg was removed.  [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/core.v:716]
-WARNING: [Synth 8-7137] Register MEMWB_preg_dummy_reg in module core has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/core.v:742]
-WARNING: [Synth 8-7137] Register o_TX_Serial_reg in module UART_TX has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/uart_wb.v:138]
-WARNING: [Synth 8-7137] Register r_Clock_Count_reg in module UART_TX has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/uart_wb.v:140]
-WARNING: [Synth 8-7137] Register r_Bit_Index_reg in module UART_TX has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/uart_wb.v:141]
-WARNING: [Synth 8-7137] Register r_TX_Data_reg in module UART_TX has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/uart_wb.v:146]
-WARNING: [Synth 8-7137] Register r_Clock_Count_reg in module UART_RX has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/uart_wb.v:287]
-WARNING: [Synth 8-7137] Register r_Bit_Index_reg in module UART_RX has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/uart_wb.v:288]
-WARNING: [Synth 8-7137] Register o_RX_Byte_reg in module UART_RX has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/uart_wb.v:328]
-WARNING: [Synth 8-6014] Unused sequential element adr_reg was removed.  [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/uart_wb.v:49]
-WARNING: [Synth 8-6014] Unused sequential element adr_reg was removed.  [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/gpio_wb.v:59]
-WARNING: [Synth 8-3848] Net wb_dat_o in module/entity gpio_wb does not have driver. [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/rtl/hornet/gpio_wb.v:32]
+INFO: [Synth 8-6155] done synthesizing module 'UART_RX' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/uart_wb.v:252]
+INFO: [Synth 8-6155] done synthesizing module 'uart_wb' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/uart_wb.v:3]
+INFO: [Synth 8-6157] synthesizing module 'gpio_wb' [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/gpio_wb.v:23]
+INFO: [Synth 8-6155] done synthesizing module 'gpio_wb' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/gpio_wb.v:23]
+INFO: [Synth 8-6155] done synthesizing module 'hornet_aes_top' (0#1) [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet_aes_top.v:2]
+WARNING: [Synth 8-6014] Unused sequential element IDEX_preg_data2_sel_reg was removed.  [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/core.v:429]
+WARNING: [Synth 8-6014] Unused sequential element IDEX_preg_data1_sel_reg was removed.  [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/core.v:429]
+WARNING: [Synth 8-6014] Unused sequential element MEMWB_preg_mem_reg was removed.  [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/core.v:716]
+WARNING: [Synth 8-7137] Register MEMWB_preg_dummy_reg in module core has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/core.v:742]
+WARNING: [Synth 8-7137] Register o_TX_Serial_reg in module UART_TX has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/uart_wb.v:138]
+WARNING: [Synth 8-7137] Register r_Clock_Count_reg in module UART_TX has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/uart_wb.v:140]
+WARNING: [Synth 8-7137] Register r_Bit_Index_reg in module UART_TX has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/uart_wb.v:141]
+WARNING: [Synth 8-7137] Register r_TX_Data_reg in module UART_TX has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/uart_wb.v:146]
+WARNING: [Synth 8-7137] Register r_Clock_Count_reg in module UART_RX has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/uart_wb.v:287]
+WARNING: [Synth 8-7137] Register r_Bit_Index_reg in module UART_RX has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/uart_wb.v:288]
+WARNING: [Synth 8-7137] Register o_RX_Byte_reg in module UART_RX has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/uart_wb.v:328]
+WARNING: [Synth 8-6014] Unused sequential element adr_reg was removed.  [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/uart_wb.v:49]
+WARNING: [Synth 8-6014] Unused sequential element adr_reg was removed.  [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/gpio_wb.v:59]
+WARNING: [Synth 8-3848] Net wb_dat_o in module/entity gpio_wb does not have driver. [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/rtl/hornet/gpio_wb.v:32]
 WARNING: [Synth 8-7129] Port wb_dat_o[31] in module gpio_wb is either unconnected or has no load
 WARNING: [Synth 8-7129] Port wb_dat_o[30] in module gpio_wb is either unconnected or has no load
 WARNING: [Synth 8-7129] Port wb_dat_o[29] in module gpio_wb is either unconnected or has no load
@@ -243,52 +243,52 @@ WARNING: [Synth 8-7129] Port port0_wb_adr_i[29] in module memory_2rw_wb is eithe
 WARNING: [Synth 8-7129] Port port0_wb_adr_i[28] in module memory_2rw_wb is either unconnected or has no load
 INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 1659.496 ; gain = 754.324
+Finished RTL Elaboration : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 1660.461 ; gain = 755.176
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 1659.496 ; gain = 754.324
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 1660.461 ; gain = 755.176
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 1659.496 ; gain = 754.324
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 1660.461 ; gain = 755.176
 ---------------------------------------------------------------------------------
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.033 . Memory (MB): peak = 1659.496 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.033 . Memory (MB): peak = 1660.461 ; gain = 0.000
 INFO: [Netlist 29-17] Analyzing 1 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
 
 Processing XDC Constraints
 Initializing timing engine
-Parsing XDC File [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/fpga/nexys4ddr.xdc]
-Finished Parsing XDC File [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/fpga/nexys4ddr.xdc]
-INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/fpga/nexys4ddr.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/hornet_aes_top_propImpl.xdc].
+Parsing XDC File [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/fpga/nexys4ddr.xdc]
+Finished Parsing XDC File [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/fpga/nexys4ddr.xdc]
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [C:/Users/MKKOMEN3/Desktop/AI-for-SCA/sistem/fpga/nexys4ddr.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/hornet_aes_top_propImpl.xdc].
 Resolution: To avoid this warning, move constraints listed in [.Xil/hornet_aes_top_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
 INFO: [Timing 38-2] Deriving generated clocks
 Completed Processing XDC Constraints
 
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 1693.574 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 1758.020 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
   A total of 1 instances were transformed.
   MMCME2_BASE => MMCME2_ADV: 1 instance 
 
-Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.031 . Memory (MB): peak = 1694.012 ; gain = 0.000
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.030 . Memory (MB): peak = 1758.215 ; gain = 0.000
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 1694.012 ; gain = 788.840
+Finished Constraint Validation : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 1758.215 ; gain = 852.930
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
 ---------------------------------------------------------------------------------
 Loading part: xc7a100tcsg324-1
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 1694.012 ; gain = 788.840
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 1758.215 ; gain = 852.930
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 1694.012 ; gain = 788.840
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 1758.215 ; gain = 852.930
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-802] inferred FSM for state register 'current_state_reg' in module 'MULDIV_ctrl'
 INFO: [Synth 8-802] inferred FSM for state register 'r_SM_Main_reg' in module 'UART_TX'
@@ -314,7 +314,7 @@ INFO: [Synth 8-3354] encoded FSM with state register 'current_state_reg' using e
 ---------------------------------------------------------------------------------------------------
 INFO: [Synth 8-3354] encoded FSM with state register 'r_SM_Main_reg' using encoding 'sequential' in module 'UART_TX'
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 1694.012 ; gain = 788.840
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 1758.215 ; gain = 852.930
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start RTL Component Statistics 
@@ -434,7 +434,7 @@ WARNING: [Synth 8-3332] Sequential element (i_125) is unused and will be removed
 WARNING: [Synth 8-3332] Sequential element (i_127) is unused and will be removed from module hornet_aes_top.
 WARNING: [Synth 8-3332] Sequential element (i_129) is unused and will be removed from module hornet_aes_top.
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:37 ; elapsed = 00:00:39 . Memory (MB): peak = 1902.738 ; gain = 997.566
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:36 ; elapsed = 00:00:37 . Memory (MB): peak = 1894.578 ; gain = 989.293
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -455,13 +455,13 @@ Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
 Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:41 ; elapsed = 00:00:42 . Memory (MB): peak = 1950.801 ; gain = 1045.629
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:40 ; elapsed = 00:00:41 . Memory (MB): peak = 1945.508 ; gain = 1040.223
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:00:44 ; elapsed = 00:00:46 . Memory (MB): peak = 1974.164 ; gain = 1068.992
+Finished Timing Optimization : Time (s): cpu = 00:00:43 ; elapsed = 00:00:44 . Memory (MB): peak = 1969.434 ; gain = 1064.148
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -513,7 +513,7 @@ INFO: [Synth 8-7052] The timing for the instance memory/mem_reg_3_2 (implemented
 INFO: [Synth 8-7052] The timing for the instance memory/mem_reg_3_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
 INFO: [Synth 8-7052] The timing for the instance memory/mem_reg_3_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:00:47 ; elapsed = 00:00:49 . Memory (MB): peak = 2080.816 ; gain = 1175.645
+Finished Technology Mapping : Time (s): cpu = 00:00:46 ; elapsed = 00:00:47 . Memory (MB): peak = 2073.512 ; gain = 1168.227
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -531,37 +531,37 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:00:51 ; elapsed = 00:00:52 . Memory (MB): peak = 2236.551 ; gain = 1331.379
+Finished IO Insertion : Time (s): cpu = 00:00:49 ; elapsed = 00:00:50 . Memory (MB): peak = 2230.363 ; gain = 1325.078
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:00:51 ; elapsed = 00:00:52 . Memory (MB): peak = 2236.551 ; gain = 1331.379
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:49 ; elapsed = 00:00:50 . Memory (MB): peak = 2230.363 ; gain = 1325.078
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:51 ; elapsed = 00:00:53 . Memory (MB): peak = 2236.551 ; gain = 1331.379
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:49 ; elapsed = 00:00:51 . Memory (MB): peak = 2230.363 ; gain = 1325.078
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:00:51 ; elapsed = 00:00:53 . Memory (MB): peak = 2236.551 ; gain = 1331.379
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:49 ; elapsed = 00:00:51 . Memory (MB): peak = 2230.363 ; gain = 1325.078
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:51 ; elapsed = 00:00:53 . Memory (MB): peak = 2241.516 ; gain = 1336.344
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:50 ; elapsed = 00:00:51 . Memory (MB): peak = 2235.367 ; gain = 1330.082
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:00:51 ; elapsed = 00:00:53 . Memory (MB): peak = 2241.516 ; gain = 1336.344
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:50 ; elapsed = 00:00:51 . Memory (MB): peak = 2235.367 ; gain = 1330.082
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
@@ -596,18 +596,18 @@ Report Cell Usage:
 |32    |OBUF        |     4|
 +------+------------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:00:51 ; elapsed = 00:00:53 . Memory (MB): peak = 2241.516 ; gain = 1336.344
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:50 ; elapsed = 00:00:51 . Memory (MB): peak = 2235.367 ; gain = 1330.082
 ---------------------------------------------------------------------------------
 Synthesis finished with 0 errors, 0 critical warnings and 134 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:00:44 ; elapsed = 00:00:51 . Memory (MB): peak = 2241.516 ; gain = 1301.828
-Synthesis Optimization Complete : Time (s): cpu = 00:00:52 ; elapsed = 00:00:53 . Memory (MB): peak = 2241.516 ; gain = 1336.344
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:42 ; elapsed = 00:00:49 . Memory (MB): peak = 2235.367 ; gain = 1232.328
+Synthesis Optimization Complete : Time (s): cpu = 00:00:50 ; elapsed = 00:00:51 . Memory (MB): peak = 2235.367 ; gain = 1330.082
 INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.042 . Memory (MB): peak = 2241.516 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.039 . Memory (MB): peak = 2235.367 ; gain = 0.000
 INFO: [Netlist 29-17] Analyzing 1156 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 2254.375 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 2248.191 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
   A total of 1 instances were transformed.
   MMCME2_BASE => MMCME2_ADV: 1 instance 
@@ -616,8 +616,8 @@ Synth Design complete | Checksum: 7414a450
 INFO: [Common 17-83] Releasing license: Vivado_Synthesis
 118 Infos, 150 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:00:55 ; elapsed = 00:01:04 . Memory (MB): peak = 2254.375 ; gain = 1545.957
-Write ShapeDB Complete: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.012 . Memory (MB): peak = 2254.375 ; gain = 0.000
+synth_design: Time (s): cpu = 00:00:53 ; elapsed = 00:01:01 . Memory (MB): peak = 2248.191 ; gain = 1542.281
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.011 . Memory (MB): peak = 2248.191 ; gain = 0.000
 INFO: [Common 17-1381] The checkpoint 'C:/Users/MKKOMEN3/Desktop/AI-for-SCA/vivado/hornet_aes.runs/synth_1/hornet_aes_top.dcp' has been generated.
 INFO: [Vivado 12-24828] Executing command : report_utilization -file hornet_aes_top_utilization_synth.rpt -pb hornet_aes_top_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Mon Dec 14 10:14:48 2026...
+INFO: [Common 17-206] Exiting Vivado at Mon Dec 14 12:19:00 2026...

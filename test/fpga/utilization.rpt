@@ -1,9 +1,9 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
-| Date         : Mon Dec 14 10:16:39 2026
+| Date         : Mon Dec 14 12:20:53 2026
 | Host         : MKKOMEN2 running 64-bit major release  (build 9200)
-| Command      : report_utilization -file C:/Users/MKKOMEN3/Desktop/AI-for-SCA/logs/fpga/utilization.rpt
+| Command      : report_utilization -file C:/Users/MKKOMEN3/Desktop/AI-for-SCA/test/fpga/utilization.rpt
 | Design       : hornet_aes_top
 | Device       : xc7a100tcsg324-1
 | Speed File   : -1

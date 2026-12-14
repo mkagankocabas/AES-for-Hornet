@@ -1,3 +1,4 @@
+catch {close_project}
 set root [file normalize [file join [file dirname [info script]] .. ..]]
 
 create_project -force hornet_aes $root/vivado -part xc7a100tcsg324-1

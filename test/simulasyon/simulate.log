@@ -27,4 +27,4 @@ Time resolution is 1 ps
  TUM TESTLER BASARILI
 SIM_RESULT: PASS
 $finish called at time : 48905205 ns : File "C:/Users/MKKOMEN3/Desktop/AI-for-SCA/test/simulasyon/tb_hornet_aes_top.sv" Line 125
-INFO: xsimkernel Simulation Memory Usage: 28364 KB (Peak: 28364 KB), Simulation CPU Usage: 150796 ms
+INFO: xsimkernel Simulation Memory Usage: 29384 KB (Peak: 29384 KB), Simulation CPU Usage: 144655 ms
