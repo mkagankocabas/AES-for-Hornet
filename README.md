@@ -1,20 +1,41 @@
 # AI-for-SCA
 
-Hornet RISC-V işlemcisinde çalışan **yazılım AES-128**; derin öğrenme tabanlı yan kanal analizi için EM izi toplama hedefi.
-Kart: Nexys 4 DDR (XC7A100T). İşlemci: GSTL'in açık kaynak [HORNET-RV32IM](docs/HORNET_KAYNAGI.md)'i, 10 MHz.
+Hornet RISC-V işlemcisinde çalışan yazılım AES-128. Amaç, derin öğrenme tabanlı yan kanal analizi (SCA) için EM izi toplamak.
+
+- **Kart:** Nexys 4 DDR (XC7A100T)
+- **İşlemci:** [GSTL-ITU/HORNET-RV32IM](https://github.com/GSTL-ITU/HORNET-RV32IM), commit `2262638`, 10 MHz
+- **Çalışma:** PC, UART'tan açık metni gönderir. Hornet şifreler ve şifreli metni geri yollar. Tetik pini (PMOD JA8) yalnızca şifreleme sırasında yüksektir.
+
+## Ne nerede, ne için
+
+| Yol | Ne için |
+|---|---|
+| `rtl/hornet/` | Hornet çekirdeği, bellek, UART, GPIO ve zamanlayıcı. GSTL'in orijinal dosyaları; tek değişiklik, `memory_2rw_wb.v`'ye programı belleğe yükleyen `MEM_INIT` parametresinin eklenmesi |
+| `rtl/soc/hornet_aes_top.v` | Kart tepe modülü: saat, reset, adres haritası, tetik çıkışı. GSTL'in `fpga_top.v` dosyasından türetildi |
+| `sw/aes_sca_main.c` | AES-128 ve UART komut döngüsü |
+| `sw/uart.c`, `sw/hornet_io.h` | UART sürücüsü; UART ve tetik adresleri |
+| `sw/crt0.S`, `sw/link.ld` | Başlangıç kodu ve bellek yerleşimi |
+| `tb/tb_hornet_aes_top.sv` | Testbench: PC gibi UART komutu gönderir, şifreli metni ve tetiği kontrol eder |
+| `test/aes_collect.py` | Kart testi: UART'tan şifreleme yaptırır, sonucu Python AES ile karşılaştırır, log yazar |
+| `test/aes_ref.py`, `test/gen_vectors.py`, `test/vectors.mem` | Python AES referansı ve simülasyon vektörleri |
+| `fpga/nexys4ddr.xdc` | Pin ve saat tanımları |
+| `tools/` | `.bat` dosyalarının kullandığı derleme ve yükleme scriptleri |
+| `firmware_image/` | Derlenmiş program: `.elf`, `.dump`, `.map` ve Hornet belleğine yüklenen `.mem` |
+| `bitstream/hornet_aes.bit` | Karta yüklenmeye hazır bitstream (program içinde) |
+| `logs/` | Simülasyon, sentez, zamanlama ve DRC sonuçları |
 
 ## Kullanım
 
+Vivado 2026.1 ile derlendi. C kodu, Vivado/Vitis kurulumundaki RISC-V GCC 13.4 ile derlenir.
+
 | Komut | İş |
 |---|---|
-| `program.bat` | Hazır `bitstream/hornet_aes.bit` dosyasını karta yükler |
-| `python test/aes_collect.py --port COMx --n 1000` | Kartı osiloskopsuz kontrol eder, log yazar |
-| `run_sim.bat` | Firmware'i derler, xsim ile doğrular |
-| `build_bitstream.bat` | Simülasyon + sentez + bitstream |
+| `program.bat` | Hazır bitstream'i karta yükler |
+| `python test/aes_collect.py --port COMx --n 1000` | Kartı UART üzerinden test eder (`pip install pyserial` gerekir) |
+| `run_sim.bat` | C kodunu derler ve tasarımı simüle eder |
+| `build_bitstream.bat` | Simülasyon, sentez ve bitstream |
 
-Labda izlenecek adımlar: [docs/LAB_AKISI.md](docs/LAB_AKISI.md)
-
-## UART protokolü (115200 8N1)
+UART: 115200 8N1.
 
 | PC → kart | Kart → PC |
 |---|---|
@@ -24,26 +45,15 @@ Labda izlenecek adımlar: [docs/LAB_AKISI.md](docs/LAB_AKISI.md)
 | `p` + 16 bayt açık metin | 16 bayt şifreli metin |
 | diğer | `E` |
 
-Tetik **PMOD JA8**'dedir (JA1 ve LED0 ayna) ve yalnızca `aes_encrypt()` çalışırken yüksektir; bu sırada UART ve kesme yoktur.
+## Ne test edildi
 
-## Klasörler
+| Test | Sonuç | Log |
+|---|---|---|
+| Kart tepe modülünün simülasyonu (xsim, 115200 baud): açılış self-test'i ve tüm UART komutları | PASS | `logs/sim/simulate.log` |
+| AES doğruluğu: FIPS-197, SP800-38A ve 10 ek vektör | 12/12 doğru | `logs/sim/simulate.log` |
+| Tetik: şifreleme başına bir darbe | 12 darbe, hepsi 505.7 µs | `logs/sim/simulate.log` |
+| AES turlarının tetiğe göre zamanı | 1. tur S-box okumaları 28.4 - 41.9 µs | `logs/sim/tur_zamanlari.txt` |
+| Sentez ve zamanlama | sağlandı: WNS +34.0 ns, WHS +0.04 ns; LUT %8, BRAM %12 | `logs/fpga/` |
+| DRC | 0 hata; uyarılar çekirdeğin asenkron reset'li yazmaçlarından (REQP-1839) | `logs/fpga/drc.rpt` |
 
-| Klasör | İçerik |
-|---|---|
-| `rtl/hornet/` | GSTL Hornet çekirdeği ve çevre birimleri |
-| `rtl/soc/` | Kart tepe modülü |
-| `sw/` | C kodu: AES, UART sürücüsü, başlangıç kodu, linker script |
-| `firmware_image/` | Belleğe yüklenen imaj: ELF, dump, map, mem |
-| `tb/`, `test/` | Testbench, test vektörleri, Python AES referansı ve kart kontrol scripti |
-| `fpga/`, `tools/` | Pin dosyası, derleme scriptleri |
-| `bitstream/`, `logs/` | Hazır bitstream; simülasyon, sentez ve zamanlama logları |
-| `docs/` | [Blok diyagramları](docs/BLOK_DIYAGRAMLARI.md), [bellek ve derleme](docs/BELLEK_VE_DERLEME.md), [Hornet kaynağı](docs/HORNET_KAYNAGI.md), [lab adımları](docs/LAB_AKISI.md) |
-
-## Durum
-
-| | |
-|---|---|
-| Simülasyon (xsim, gerçek 115200 baud) | **PASS**: 12 şifreleme, 12 tetik, 505.7 µs sabit genişlik (`logs/sim/simulate.log`) |
-| Bitstream | hazır, zamanlama sağlandı: WNS +34.0 ns, WHS +0.04 ns; LUT %8, BRAM %12 (`logs/fpga/`). DRC'de 0 hata. Uyarılar tek türden (REQP-1839, çekirdeğin asenkron reset'li yazmaçları; rapor ilk 20'sini listeler). Bu riske karşı reset üst modülde saate senkron |
-| Kartta test | **yapılmadı** |
-| EM izi | **0**, labda toplanacak |
+**Henüz yapılmadı:** kartta çalıştırma, `aes_collect.py` ile kart testi, EM izi toplama.
