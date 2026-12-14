@@ -1,4 +1,4 @@
-# AI-for-SCA
+# AES-for-Hornet
 
 Hornet RISC-V işlemcisinde (RV32IM, 10 MHz) çalışan yazılım AES-128, güç yan kanal ölçümü için. Kart: Nexys 4 DDR.
 
