@@ -44,6 +44,6 @@ Tetik **PMOD JA8**'dedir (JA1 ve LED0 ayna) ve yalnızca `aes_encrypt()` çalı�
 | | |
 |---|---|
 | Simülasyon (xsim, gerçek 115200 baud) | **PASS**: 12 şifreleme, 12 tetik, 505.7 µs sabit genişlik (`logs/sim/simulate.log`) |
-| Bitstream | hazır, zamanlama sağlandı: WNS +34.0 ns, WHS +0.04 ns; LUT %8, BRAM %12 (`logs/fpga/`). DRC'de 0 hata; 21 uyarı, çekirdeğin asenkron reset'li yazmaçlarından (reset üst modülde saate senkron) |
+| Bitstream | hazır, zamanlama sağlandı: WNS +34.0 ns, WHS +0.04 ns; LUT %8, BRAM %12 (`logs/fpga/`). DRC'de 0 hata. Uyarılar tek türden (REQP-1839, çekirdeğin asenkron reset'li yazmaçları; rapor ilk 20'sini listeler). Bu riske karşı reset üst modülde saate senkron |
 | Kartta test | **yapılmadı** |
 | EM izi | **0**, labda toplanacak |

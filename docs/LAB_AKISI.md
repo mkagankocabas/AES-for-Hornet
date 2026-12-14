@@ -2,7 +2,7 @@
 
 Lab PC'si internetsizse repo zip'ini kopyala. Bitstream hazır; labda derleme gerekmez.
 
-1. **Kartı yükle:** Nexys 4 DDR'ı USB'den tak, `program.bat` (Vivado yoksa Hardware Manager / Adept ile `bitstream/hornet_aes.bit`).
+1. **Kartı yükle:** Nexys 4 DDR'ı USB'den tak, `program.bat`. Ekranda `### YUKLENDI` görünmeli. (Vivado yoksa Hardware Manager / Adept ile `bitstream/hornet_aes.bit`.)
 2. **Osiloskopsuz kontrol** (MATLAB kapalıyken): `pip install pyserial`, sonra
    `python test/aes_collect.py --port COMx --n 1000`. `SONUC: PASS` beklenir, log `logs/python/<tarih>/` altına yazılır.
 3. **Kablolar:**
@@ -17,10 +17,12 @@ Lab PC'si internetsizse repo zip'ini kopyala. Bitstream hazır; labda derleme ge
 |---|---|---|
 | İşlemci saati | 25 MHz | **10 MHz** |
 | Şifreleme süresi | labın kılavuzuna bakın | **505.7 µs** (simülasyon) |
-| Tur başına | | yaklaşık 50 µs |
+| 1. tur S-box okumaları | | tetikten **28.4 - 41.9 µs** sonra |
+| 1. turun sonu | | tetikten **76.4 µs** sonra |
 
-Kılavuzdaki 40 µs'lik pencere (500 MS/s, 20 000 örnek) burada 1. turun tamamını kapsamaz.
-1. tur için pencereyi en az 60 µs yapın (500 MS/s'de 30 000 örnek) ya da örnekleme hızını düşürün.
+Kılavuzdaki 40 µs'lik pencere (500 MS/s, 20 000 örnek) burada yetmez: 1. turun son üç S-box okuması dışarıda kalır.
+Pencereyi tetikten itibaren **en az 80 µs** yapın (500 MS/s'de 40 000 örnek). Bu, 1. turun tamamını kapsar.
+Süreler simülasyonda ölçüldü (`logs/sim/tur_zamanlari.txt`); kartta osiloskopla doğrulanmalı.
 
 ## Labda teyit edilecekler
 

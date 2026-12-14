@@ -1,0 +1,18 @@
+AES turlarinin tetige gore zamani (xsim, 14.12.2026, firmware_image/aes_sca.elf, 10 MHz)
+Yontem: tetik yukselisinden sonra veri portunda sbox (0x100007d0) ve RoundKey (0x10000900)
+bolgesine yapilan okumalarin zamani. Ilk 'p' komutu (FIPS-197 vektoru). Her grup 16 okuma.
+
+tur   S-box ilk - son (us)   tur anahtari ilk - son (us)
+ 0            -                  13.4 -  26.9
+ 1      28.4 -  41.9             62.9 -  76.4
+ 2      77.9 -  91.4            112.4 - 125.9
+ 3     127.4 - 140.9            161.9 - 175.4
+ 4     176.9 - 190.4            211.4 - 224.9
+ 5     226.4 - 239.9            260.9 - 274.4
+ 6     275.9 - 289.4            310.4 - 323.9
+ 7     325.4 - 338.9            359.9 - 373.4
+ 8     374.9 - 388.4            409.4 - 422.9
+ 9     424.4 - 437.9            458.9 - 472.4
+10     473.7 - 487.2            490.3 - 503.8
+
+tetik genisligi 505.7 us, toplam 160 S-box ve 176 tur anahtari okumasi
