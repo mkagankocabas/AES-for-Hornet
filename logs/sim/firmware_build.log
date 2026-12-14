@@ -1,0 +1,8 @@
+riscv32-xilinx-elf-gcc.exe (GCC) 13.4.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+C:/AMDDesignTools/2026.1/gnu/riscv/nt/x86_64-w64-mingw32/usr/bin/riscv32-xilinx-elf/../../libexec/riscv32-xilinx-elf/gcc/riscv32-xilinx-elf/13.4.0/ld.exe: warning: firmware_image/aes_sca.elf has a LOAD segment with RWX permissions
+   text	   data	    bss	    dec	    hex	filename
+   2304	      0	    248	   2552	    9f8	firmware_image/aes_sca.elf

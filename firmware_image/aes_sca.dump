@@ -1,900 +1,495 @@
 
-build/aes_sca.elf:     file format elf32-littleriscv
+firmware_image/aes_sca.elf:     file format elf32-littleriscv
 
 
 Disassembly of section .text:
 
-00000000 <_start>:
-_start:
-    .cfi_startproc
-    .cfi_undefined ra
-    .option push
-    .option norelax
-    la gp, __global_pointer$
-   0:	10001197          	auipc	gp,0x10001
-   4:	80018193          	addi	gp,gp,-2048 # 10000800 <__global_pointer$>
-    .option pop
-    la sp, __stack_top
-   8:	10010117          	auipc	sp,0x10010
-   c:	ff810113          	addi	sp,sp,-8 # 10010000 <__stack_top>
-    add s0, sp, zero
-  10:	00010433          	add	s0,sp,zero
-#ifdef __riscv_flen
-    li t0, 0x2000            # mstatus.FS = Initial
-    csrs mstatus, t0
-    csrwi fcsr, 0
-#endif
-    la t0, __trap_entry
-  14:	00000297          	auipc	t0,0x0
-  18:	05c28293          	addi	t0,t0,92 # 70 <__trap_entry>
-    csrw mtvec, t0
-  1c:	30529073          	csrw	mtvec,t0
+10000000 <_start>:
+10000000:	00001197          	auipc	gp,0x1
+10000004:	10018193          	addi	gp,gp,256 # 10001100 <__global_pointer$>
+10000008:	00010117          	auipc	sp,0x10
+1000000c:	ff810113          	addi	sp,sp,-8 # 10010000 <__stack_top>
+10000010:	00000297          	auipc	t0,0x0
+10000014:	07028293          	addi	t0,t0,112 # 10000080 <__vectors>
+10000018:	0012e293          	ori	t0,t0,1
+1000001c:	30529073          	csrw	mtvec,t0
+10000020:	00001517          	auipc	a0,0x1
+10000024:	8e050513          	addi	a0,a0,-1824 # 10000900 <RoundKey>
+10000028:	8f818593          	addi	a1,gp,-1800 # 100009f8 <__bss_end>
+1000002c:	00b57863          	bgeu	a0,a1,1000003c <_start+0x3c>
+10000030:	00052023          	sw	zero,0(a0)
+10000034:	00450513          	addi	a0,a0,4
+10000038:	ff5ff06f          	j	1000002c <_start+0x2c>
+1000003c:	574000ef          	jal	ra,100005b0 <main>
+10000040:	0000006f          	j	10000040 <_start+0x40>
+10000044:	00000013          	nop
+10000048:	00000013          	nop
+1000004c:	00000013          	nop
+10000050:	00000013          	nop
+10000054:	00000013          	nop
+10000058:	00000013          	nop
+1000005c:	00000013          	nop
+10000060:	00000013          	nop
+10000064:	00000013          	nop
+10000068:	00000013          	nop
+1000006c:	00000013          	nop
+10000070:	00000013          	nop
+10000074:	00000013          	nop
+10000078:	00000013          	nop
+1000007c:	00000013          	nop
 
-    la a0, __bss_start       # .data is in the DMEM image, only .bss is cleared
-  20:	80418513          	addi	a0,gp,-2044 # 10000004 <__stdio_exit_handler>
-    la a1, __bss_end
-  24:	8b818593          	addi	a1,gp,-1864 # 100000b8 <__bss_end>
-1:  bgeu a0, a1, 2f
-  28:	00b57863          	bgeu	a0,a1,38 <_start+0x38>
-    sw zero, 0(a0)
-  2c:	00052023          	sw	zero,0(a0)
-    addi a0, a0, 4
-  30:	00450513          	addi	a0,a0,4
-    j 1b
-  34:	ff5ff06f          	j	28 <_start+0x28>
-2:
-    la s1, __init_array_start
-  38:	00001497          	auipc	s1,0x1
-  3c:	a1c48493          	addi	s1,s1,-1508 # a54 <__fini_array_end>
-    la s2, __init_array_end
-  40:	00001917          	auipc	s2,0x1
-  44:	a1490913          	addi	s2,s2,-1516 # a54 <__fini_array_end>
-3:  bgeu s1, s2, 4f
-  48:	0124fa63          	bgeu	s1,s2,5c <_start+0x5c>
-    lw t0, 0(s1)
-  4c:	0004a283          	lw	t0,0(s1)
-    jalr t0
-  50:	000280e7          	jalr	t0
-    addi s1, s1, 4
-  54:	00448493          	addi	s1,s1,4
-    j 3b
-  58:	ff1ff06f          	j	48 <_start+0x48>
-4:
-    li a0, 0
-  5c:	00000513          	li	a0,0
-    li a1, 0
-  60:	00000593          	li	a1,0
-    call main
-  64:	028000ef          	jal	8c <main>
-    call exit
-  68:	019000ef          	jal	880 <exit>
-5:  j 5b
-  6c:	0000006f          	j	6c <_start+0x6c>
+10000080 <__vectors>:
+10000080:	0440006f          	j	100000c4 <__unexpected>
+10000084:	0400006f          	j	100000c4 <__unexpected>
+10000088:	03c0006f          	j	100000c4 <__unexpected>
+1000008c:	0380006f          	j	100000c4 <__unexpected>
+10000090:	0340006f          	j	100000c4 <__unexpected>
+10000094:	0300006f          	j	100000c4 <__unexpected>
+10000098:	02c0006f          	j	100000c4 <__unexpected>
+1000009c:	0280006f          	j	100000c4 <__unexpected>
+100000a0:	0240006f          	j	100000c4 <__unexpected>
+100000a4:	0200006f          	j	100000c4 <__unexpected>
+100000a8:	01c0006f          	j	100000c4 <__unexpected>
+100000ac:	0180006f          	j	100000c4 <__unexpected>
+100000b0:	0140006f          	j	100000c4 <__unexpected>
+100000b4:	0100006f          	j	100000c4 <__unexpected>
+100000b8:	00c0006f          	j	100000c4 <__unexpected>
+100000bc:	0080006f          	j	100000c4 <__unexpected>
+100000c0:	6400006f          	j	10000700 <uart_rx_isr>
 
-00000070 <__trap_entry>:
+100000c4 <__unexpected>:
+100000c4:	0000006f          	j	100000c4 <__unexpected>
+	...
 
-# unexpected traps end in hornet_trap() (weak, in syscalls.c)
-    .weak __trap_entry
-    .align 2
-__trap_entry:
-    csrr a0, mcause
-  70:	34202573          	csrr	a0,mcause
-    csrr a1, mepc
-  74:	341025f3          	csrr	a1,mepc
-    csrr a2, mtval
-  78:	34302673          	csrr	a2,mtval
-    la sp, __stack_top
-  7c:	10010117          	auipc	sp,0x10010
-  80:	f8410113          	addi	sp,sp,-124 # 10010000 <__stack_top>
-    call hornet_trap
-  84:	67c000ef          	jal	700 <hornet_trap>
-6:  j 6b
-  88:	0000006f          	j	88 <__trap_entry+0x18>
+10000138 <aes_key_expansion>:
+10000138:	fd010113          	addi	sp,sp,-48
+1000013c:	100017b7          	lui	a5,0x10001
+10000140:	03212223          	sw	s2,36(sp)
+10000144:	90078913          	addi	s2,a5,-1792 # 10000900 <RoundKey>
+10000148:	02812623          	sw	s0,44(sp)
+1000014c:	02912423          	sw	s1,40(sp)
+10000150:	03312023          	sw	s3,32(sp)
+10000154:	01412e23          	sw	s4,28(sp)
+10000158:	01512c23          	sw	s5,24(sp)
+1000015c:	01612a23          	sw	s6,20(sp)
+10000160:	01712823          	sw	s7,16(sp)
+10000164:	01812623          	sw	s8,12(sp)
+10000168:	01912423          	sw	s9,8(sp)
+1000016c:	01a12223          	sw	s10,4(sp)
+10000170:	01b12023          	sw	s11,0(sp)
+10000174:	90078793          	addi	a5,a5,-1792
+10000178:	01090693          	addi	a3,s2,16
+1000017c:	00054703          	lbu	a4,0(a0)
+10000180:	00178793          	addi	a5,a5,1
+10000184:	00150513          	addi	a0,a0,1
+10000188:	fee78fa3          	sb	a4,-1(a5)
+1000018c:	fef698e3          	bne	a3,a5,1000017c <aes_key_expansion+0x44>
+10000190:	100005b7          	lui	a1,0x10000
+10000194:	010009b7          	lui	s3,0x1000
+10000198:	00394b83          	lbu	s7,3(s2)
+1000019c:	00794483          	lbu	s1,7(s2)
+100001a0:	00b94403          	lbu	s0,11(s2)
+100001a4:	00f94303          	lbu	t1,15(s2)
+100001a8:	00294c03          	lbu	s8,2(s2)
+100001ac:	00694383          	lbu	t2,6(s2)
+100001b0:	00a94283          	lbu	t0,10(s2)
+100001b4:	00e94883          	lbu	a7,14(s2)
+100001b8:	00194c83          	lbu	s9,1(s2)
+100001bc:	00594f83          	lbu	t6,5(s2)
+100001c0:	00994f03          	lbu	t5,9(s2)
+100001c4:	00d94803          	lbu	a6,13(s2)
+100001c8:	00094783          	lbu	a5,0(s2)
+100001cc:	00494e83          	lbu	t4,4(s2)
+100001d0:	00894e03          	lbu	t3,8(s2)
+100001d4:	00c94503          	lbu	a0,12(s2)
+100001d8:	00400613          	li	a2,4
+100001dc:	7c458593          	addi	a1,a1,1988 # 100007c4 <rcon.0>
+100001e0:	fff98993          	addi	s3,s3,-1 # ffffff <_start-0xf000001>
+100001e4:	02c00a13          	li	s4,44
+100001e8:	0ac0006f          	j	10000294 <aes_key_expansion+0x15c>
+100001ec:	000dc703          	lbu	a4,0(s11)
+100001f0:	00cd4d03          	lbu	s10,12(s10)
+100001f4:	00caca83          	lbu	s5,12(s5)
+100001f8:	00cb4b03          	lbu	s6,12(s6)
+100001fc:	00c6c683          	lbu	a3,12(a3)
+10000200:	01a74733          	xor	a4,a4,s10
+10000204:	019acab3          	xor	s5,s5,s9
+10000208:	00f74733          	xor	a4,a4,a5
+1000020c:	018b4b33          	xor	s6,s6,s8
+10000210:	0ffafa93          	zext.b	s5,s5
+10000214:	0ff77713          	zext.b	a4,a4
+10000218:	0ffb7b13          	zext.b	s6,s6
+1000021c:	008a9793          	slli	a5,s5,0x8
+10000220:	010b1c13          	slli	s8,s6,0x10
+10000224:	00f767b3          	or	a5,a4,a5
+10000228:	00dbc6b3          	xor	a3,s7,a3
+1000022c:	0187e7b3          	or	a5,a5,s8
+10000230:	00261b93          	slli	s7,a2,0x2
+10000234:	01869c13          	slli	s8,a3,0x18
+10000238:	0137f7b3          	and	a5,a5,s3
+1000023c:	0187e7b3          	or	a5,a5,s8
+10000240:	01790bb3          	add	s7,s2,s7
+10000244:	00fba023          	sw	a5,0(s7)
+10000248:	00160613          	addi	a2,a2,1
+1000024c:	00048b93          	mv	s7,s1
+10000250:	00038c13          	mv	s8,t2
+10000254:	00040493          	mv	s1,s0
+10000258:	00028393          	mv	t2,t0
+1000025c:	000f8c93          	mv	s9,t6
+10000260:	000e8793          	mv	a5,t4
+10000264:	000f0f93          	mv	t6,t5
+10000268:	000e0e93          	mv	t4,t3
+1000026c:	0ff6f693          	zext.b	a3,a3
+10000270:	00030413          	mv	s0,t1
+10000274:	00088293          	mv	t0,a7
+10000278:	00080f13          	mv	t5,a6
+1000027c:	00050e13          	mv	t3,a0
+10000280:	05460463          	beq	a2,s4,100002c8 <aes_key_expansion+0x190>
+10000284:	00070513          	mv	a0,a4
+10000288:	000a8813          	mv	a6,s5
+1000028c:	000b0893          	mv	a7,s6
+10000290:	00068313          	mv	t1,a3
+10000294:	40265d93          	srai	s11,a2,0x2
+10000298:	00367713          	andi	a4,a2,3
+1000029c:	01b58db3          	add	s11,a1,s11
+100002a0:	01058d33          	add	s10,a1,a6
+100002a4:	01158ab3          	add	s5,a1,a7
+100002a8:	00658b33          	add	s6,a1,t1
+100002ac:	00a586b3          	add	a3,a1,a0
+100002b0:	f2070ee3          	beqz	a4,100001ec <aes_key_expansion+0xb4>
+100002b4:	00030693          	mv	a3,t1
+100002b8:	00088b13          	mv	s6,a7
+100002bc:	00080a93          	mv	s5,a6
+100002c0:	00050713          	mv	a4,a0
+100002c4:	f41ff06f          	j	10000204 <aes_key_expansion+0xcc>
+100002c8:	02c12403          	lw	s0,44(sp)
+100002cc:	02812483          	lw	s1,40(sp)
+100002d0:	02412903          	lw	s2,36(sp)
+100002d4:	02012983          	lw	s3,32(sp)
+100002d8:	01c12a03          	lw	s4,28(sp)
+100002dc:	01812a83          	lw	s5,24(sp)
+100002e0:	01412b03          	lw	s6,20(sp)
+100002e4:	01012b83          	lw	s7,16(sp)
+100002e8:	00c12c03          	lw	s8,12(sp)
+100002ec:	00812c83          	lw	s9,8(sp)
+100002f0:	00412d03          	lw	s10,4(sp)
+100002f4:	00012d83          	lw	s11,0(sp)
+100002f8:	03010113          	addi	sp,sp,48
+100002fc:	00008067          	ret
 
-0000008c <main>:
-static const uint8_t ST_CT[16] =
-    {0x3a,0xd7,0x7b,0xb4,0x0d,0x7a,0x36,0x60,0xa8,0x9e,0xca,0xf3,0x24,0x66,0xef,0x97};
+10000300 <aes_encrypt>:
+10000300:	fe010113          	addi	sp,sp,-32
+10000304:	00812e23          	sw	s0,28(sp)
+10000308:	00912c23          	sw	s1,24(sp)
+1000030c:	01212a23          	sw	s2,20(sp)
+10000310:	01312823          	sw	s3,16(sp)
+10000314:	01412623          	sw	s4,12(sp)
+10000318:	01512423          	sw	s5,8(sp)
+1000031c:	01612223          	sw	s6,4(sp)
+10000320:	01712023          	sw	s7,0(sp)
+10000324:	00058313          	mv	t1,a1
+10000328:	01050693          	addi	a3,a0,16
+1000032c:	00058793          	mv	a5,a1
+10000330:	00054703          	lbu	a4,0(a0)
+10000334:	00150513          	addi	a0,a0,1
+10000338:	00178793          	addi	a5,a5,1
+1000033c:	fee78fa3          	sb	a4,-1(a5)
+10000340:	fea698e3          	bne	a3,a0,10000330 <aes_encrypt+0x30>
+10000344:	100017b7          	lui	a5,0x10001
+10000348:	90078f13          	addi	t5,a5,-1792 # 10000900 <RoundKey>
+1000034c:	90078893          	addi	a7,a5,-1792
+10000350:	010f0e13          	addi	t3,t5,16
+10000354:	90078793          	addi	a5,a5,-1792
+10000358:	00058713          	mv	a4,a1
+1000035c:	00074683          	lbu	a3,0(a4)
+10000360:	0007c603          	lbu	a2,0(a5)
+10000364:	00170713          	addi	a4,a4,1
+10000368:	00178793          	addi	a5,a5,1
+1000036c:	00c6c6b3          	xor	a3,a3,a2
+10000370:	fed70fa3          	sb	a3,-1(a4)
+10000374:	fefe14e3          	bne	t3,a5,1000035c <aes_encrypt+0x5c>
+10000378:	10000837          	lui	a6,0x10000
+1000037c:	01000e93          	li	t4,16
+10000380:	7c480813          	addi	a6,a6,1988 # 100007c4 <rcon.0>
+10000384:	01058513          	addi	a0,a1,16
+10000388:	0a000f93          	li	t6,160
+1000038c:	00058793          	mv	a5,a1
+10000390:	0007c703          	lbu	a4,0(a5)
+10000394:	00178793          	addi	a5,a5,1
+10000398:	00e80733          	add	a4,a6,a4
+1000039c:	00c74703          	lbu	a4,12(a4)
+100003a0:	fee78fa3          	sb	a4,-1(a5)
+100003a4:	fef516e3          	bne	a0,a5,10000390 <aes_encrypt+0x90>
+100003a8:	00f5c783          	lbu	a5,15(a1)
+100003ac:	0015c903          	lbu	s2,1(a1)
+100003b0:	0055ca83          	lbu	s5,5(a1)
+100003b4:	0095ca03          	lbu	s4,9(a1)
+100003b8:	00d5c983          	lbu	s3,13(a1)
+100003bc:	0025c403          	lbu	s0,2(a1)
+100003c0:	00a5c483          	lbu	s1,10(a1)
+100003c4:	0065c283          	lbu	t0,6(a1)
+100003c8:	00e5c383          	lbu	t2,14(a1)
+100003cc:	00b5c603          	lbu	a2,11(a1)
+100003d0:	0075c683          	lbu	a3,7(a1)
+100003d4:	0035c703          	lbu	a4,3(a1)
+100003d8:	015580a3          	sb	s5,1(a1)
+100003dc:	00f581a3          	sb	a5,3(a1)
+100003e0:	014582a3          	sb	s4,5(a1)
+100003e4:	013584a3          	sb	s3,9(a1)
+100003e8:	012586a3          	sb	s2,13(a1)
+100003ec:	00958123          	sb	s1,2(a1)
+100003f0:	00858523          	sb	s0,10(a1)
+100003f4:	00758323          	sb	t2,6(a1)
+100003f8:	00558723          	sb	t0,14(a1)
+100003fc:	00c587a3          	sb	a2,15(a1)
+10000400:	00d585a3          	sb	a3,11(a1)
+10000404:	00e583a3          	sb	a4,7(a1)
+10000408:	00058793          	mv	a5,a1
+1000040c:	0007c903          	lbu	s2,0(a5)
+10000410:	0017c483          	lbu	s1,1(a5)
+10000414:	0027c403          	lbu	s0,2(a5)
+10000418:	0037c383          	lbu	t2,3(a5)
+1000041c:	00994a33          	xor	s4,s2,s1
+10000420:	0084cbb3          	xor	s7,s1,s0
+10000424:	007449b3          	xor	s3,s0,t2
+10000428:	00794b33          	xor	s6,s2,t2
+1000042c:	007a5293          	srli	t0,s4,0x7
+10000430:	007bd613          	srli	a2,s7,0x7
+10000434:	0079d693          	srli	a3,s3,0x7
+10000438:	007b5713          	srli	a4,s6,0x7
+1000043c:	405002b3          	neg	t0,t0
+10000440:	40c00633          	neg	a2,a2
+10000444:	40d006b3          	neg	a3,a3
+10000448:	40e00733          	neg	a4,a4
+1000044c:	013a4ab3          	xor	s5,s4,s3
+10000450:	01b2f293          	andi	t0,t0,27
+10000454:	001a1a13          	slli	s4,s4,0x1
+10000458:	01b67613          	andi	a2,a2,27
+1000045c:	001b9b93          	slli	s7,s7,0x1
+10000460:	01b6f693          	andi	a3,a3,27
+10000464:	00199993          	slli	s3,s3,0x1
+10000468:	01b77713          	andi	a4,a4,27
+1000046c:	001b1b13          	slli	s6,s6,0x1
+10000470:	0142c2b3          	xor	t0,t0,s4
+10000474:	01594933          	xor	s2,s2,s5
+10000478:	01764633          	xor	a2,a2,s7
+1000047c:	0154c4b3          	xor	s1,s1,s5
+10000480:	0136c6b3          	xor	a3,a3,s3
+10000484:	01544433          	xor	s0,s0,s5
+10000488:	01674733          	xor	a4,a4,s6
+1000048c:	0153c3b3          	xor	t2,t2,s5
+10000490:	0122c2b3          	xor	t0,t0,s2
+10000494:	00964633          	xor	a2,a2,s1
+10000498:	0086c6b3          	xor	a3,a3,s0
+1000049c:	00774733          	xor	a4,a4,t2
+100004a0:	00578023          	sb	t0,0(a5)
+100004a4:	00c780a3          	sb	a2,1(a5)
+100004a8:	00d78123          	sb	a3,2(a5)
+100004ac:	00e781a3          	sb	a4,3(a5)
+100004b0:	00478793          	addi	a5,a5,4
+100004b4:	f4f51ce3          	bne	a0,a5,1000040c <aes_encrypt+0x10c>
+100004b8:	000e0693          	mv	a3,t3
+100004bc:	00058793          	mv	a5,a1
+100004c0:	0007c703          	lbu	a4,0(a5)
+100004c4:	0006c603          	lbu	a2,0(a3)
+100004c8:	00178793          	addi	a5,a5,1
+100004cc:	00168693          	addi	a3,a3,1
+100004d0:	00c74733          	xor	a4,a4,a2
+100004d4:	fee78fa3          	sb	a4,-1(a5)
+100004d8:	fef514e3          	bne	a0,a5,100004c0 <aes_encrypt+0x1c0>
+100004dc:	010e8e93          	addi	t4,t4,16
+100004e0:	010e0e13          	addi	t3,t3,16
+100004e4:	ebfe94e3          	bne	t4,t6,1000038c <aes_encrypt+0x8c>
+100004e8:	00058793          	mv	a5,a1
+100004ec:	0007c703          	lbu	a4,0(a5)
+100004f0:	00178793          	addi	a5,a5,1
+100004f4:	00e80733          	add	a4,a6,a4
+100004f8:	00c74703          	lbu	a4,12(a4)
+100004fc:	fee78fa3          	sb	a4,-1(a5)
+10000500:	fef516e3          	bne	a0,a5,100004ec <aes_encrypt+0x1ec>
+10000504:	0015cf83          	lbu	t6,1(a1)
+10000508:	0055c403          	lbu	s0,5(a1)
+1000050c:	0095c383          	lbu	t2,9(a1)
+10000510:	00d5c283          	lbu	t0,13(a1)
+10000514:	0025ce03          	lbu	t3,2(a1)
+10000518:	00a5ce83          	lbu	t4,10(a1)
+1000051c:	0065c503          	lbu	a0,6(a1)
+10000520:	00e5c803          	lbu	a6,14(a1)
+10000524:	00f5c783          	lbu	a5,15(a1)
+10000528:	00b5c603          	lbu	a2,11(a1)
+1000052c:	0075c683          	lbu	a3,7(a1)
+10000530:	0035c703          	lbu	a4,3(a1)
+10000534:	008580a3          	sb	s0,1(a1)
+10000538:	007582a3          	sb	t2,5(a1)
+1000053c:	005584a3          	sb	t0,9(a1)
+10000540:	01f586a3          	sb	t6,13(a1)
+10000544:	01d58123          	sb	t4,2(a1)
+10000548:	01c58523          	sb	t3,10(a1)
+1000054c:	01058323          	sb	a6,6(a1)
+10000550:	00a58723          	sb	a0,14(a1)
+10000554:	00c587a3          	sb	a2,15(a1)
+10000558:	00d585a3          	sb	a3,11(a1)
+1000055c:	00e583a3          	sb	a4,7(a1)
+10000560:	00f581a3          	sb	a5,3(a1)
+10000564:	0a088893          	addi	a7,a7,160
+10000568:	0b0f0f13          	addi	t5,t5,176
+1000056c:	00034783          	lbu	a5,0(t1)
+10000570:	0008c703          	lbu	a4,0(a7)
+10000574:	00130313          	addi	t1,t1,1
+10000578:	00188893          	addi	a7,a7,1
+1000057c:	00e7c7b3          	xor	a5,a5,a4
+10000580:	fef30fa3          	sb	a5,-1(t1)
+10000584:	ff1f14e3          	bne	t5,a7,1000056c <aes_encrypt+0x26c>
+10000588:	01c12403          	lw	s0,28(sp)
+1000058c:	01812483          	lw	s1,24(sp)
+10000590:	01412903          	lw	s2,20(sp)
+10000594:	01012983          	lw	s3,16(sp)
+10000598:	00c12a03          	lw	s4,12(sp)
+1000059c:	00812a83          	lw	s5,8(sp)
+100005a0:	00412b03          	lw	s6,4(sp)
+100005a4:	00012b83          	lw	s7,0(sp)
+100005a8:	02010113          	addi	sp,sp,32
+100005ac:	00008067          	ret
 
-/*---------------------------------------------------------------- ana dongu */
-int main(void)
-{
-  8c:	fb010113          	addi	sp,sp,-80
-  90:	04912223          	sw	s1,68(sp)
-    uint8_t buf[16], ct[16];
-    int i, ok;
+100005b0 <main>:
+100005b0:	fb010113          	addi	sp,sp,-80
+100005b4:	04112623          	sw	ra,76(sp)
+100005b8:	200087b7          	lui	a5,0x20008
+100005bc:	04812423          	sw	s0,72(sp)
+100005c0:	04912223          	sw	s1,68(sp)
+100005c4:	05212023          	sw	s2,64(sp)
+100005c8:	03312e23          	sw	s3,60(sp)
+100005cc:	03412c23          	sw	s4,56(sp)
+100005d0:	03512a23          	sw	s5,52(sp)
+100005d4:	03612823          	sw	s6,48(sp)
+100005d8:	03712623          	sw	s7,44(sp)
+100005dc:	0207a023          	sw	zero,32(a5) # 20008020 <__stack_top+0xfff8020>
+100005e0:	184000ef          	jal	ra,10000764 <uart_init>
+100005e4:	100006b7          	lui	a3,0x10000
+100005e8:	7c468413          	addi	s0,a3,1988 # 100007c4 <rcon.0>
+100005ec:	10c40513          	addi	a0,s0,268
+100005f0:	b49ff0ef          	jal	ra,10000138 <aes_key_expansion>
+100005f4:	01010493          	addi	s1,sp,16
+100005f8:	00048593          	mv	a1,s1
+100005fc:	11c40513          	addi	a0,s0,284
+10000600:	d01ff0ef          	jal	ra,10000300 <aes_encrypt>
+10000604:	12c40693          	addi	a3,s0,300
+10000608:	02010913          	addi	s2,sp,32
+1000060c:	00048713          	mv	a4,s1
+10000610:	00100613          	li	a2,1
+10000614:	00074783          	lbu	a5,0(a4)
+10000618:	0006c583          	lbu	a1,0(a3)
+1000061c:	00170713          	addi	a4,a4,1
+10000620:	00168693          	addi	a3,a3,1
+10000624:	40b787b3          	sub	a5,a5,a1
+10000628:	0017b793          	seqz	a5,a5
+1000062c:	40f007b3          	neg	a5,a5
+10000630:	00f67633          	and	a2,a2,a5
+10000634:	ff2710e3          	bne	a4,s2,10000614 <main+0x64>
+10000638:	00163513          	seqz	a0,a2
+1000063c:	40a00533          	neg	a0,a0
+10000640:	00657513          	andi	a0,a0,6
+10000644:	05250513          	addi	a0,a0,82
+10000648:	20008b37          	lui	s6,0x20008
+1000064c:	128000ef          	jal	ra,10000774 <uart_putc>
+10000650:	07600993          	li	s3,118
+10000654:	06b00a13          	li	s4,107
+10000658:	07000a93          	li	s5,112
+1000065c:	020b0b13          	addi	s6,s6,32 # 20008020 <__stack_top+0xfff8020>
+10000660:	00100b93          	li	s7,1
+10000664:	138000ef          	jal	ra,1000079c <uart_getc>
+10000668:	01350e63          	beq	a0,s3,10000684 <main+0xd4>
+1000066c:	07450663          	beq	a0,s4,100006d8 <main+0x128>
+10000670:	03550063          	beq	a0,s5,10000690 <main+0xe0>
+10000674:	04500513          	li	a0,69
+10000678:	0fc000ef          	jal	ra,10000774 <uart_putc>
+1000067c:	120000ef          	jal	ra,1000079c <uart_getc>
+10000680:	ff3516e3          	bne	a0,s3,1000066c <main+0xbc>
+10000684:	04800513          	li	a0,72
+10000688:	0ec000ef          	jal	ra,10000774 <uart_putc>
+1000068c:	fd9ff06f          	j	10000664 <main+0xb4>
+10000690:	00010413          	mv	s0,sp
+10000694:	108000ef          	jal	ra,1000079c <uart_getc>
+10000698:	00a40023          	sb	a0,0(s0)
+1000069c:	00140413          	addi	s0,s0,1
+100006a0:	fe849ae3          	bne	s1,s0,10000694 <main+0xe4>
+100006a4:	30047073          	csrci	mstatus,8
+100006a8:	017b2023          	sw	s7,0(s6)
+100006ac:	00048593          	mv	a1,s1
+100006b0:	00010513          	mv	a0,sp
+100006b4:	c4dff0ef          	jal	ra,10000300 <aes_encrypt>
+100006b8:	000b2023          	sw	zero,0(s6)
+100006bc:	30046073          	csrsi	mstatus,8
+100006c0:	00048413          	mv	s0,s1
+100006c4:	00044503          	lbu	a0,0(s0)
+100006c8:	00140413          	addi	s0,s0,1
+100006cc:	0a8000ef          	jal	ra,10000774 <uart_putc>
+100006d0:	ff241ae3          	bne	s0,s2,100006c4 <main+0x114>
+100006d4:	f91ff06f          	j	10000664 <main+0xb4>
+100006d8:	00010413          	mv	s0,sp
+100006dc:	0c0000ef          	jal	ra,1000079c <uart_getc>
+100006e0:	00a40023          	sb	a0,0(s0)
+100006e4:	00140413          	addi	s0,s0,1
+100006e8:	fe849ae3          	bne	s1,s0,100006dc <main+0x12c>
+100006ec:	00010513          	mv	a0,sp
+100006f0:	a49ff0ef          	jal	ra,10000138 <aes_key_expansion>
+100006f4:	04b00513          	li	a0,75
+100006f8:	07c000ef          	jal	ra,10000774 <uart_putc>
+100006fc:	f69ff06f          	j	10000664 <main+0xb4>
 
-    uart_init(&uart0, (uint32_t *)UART0_BASE);
-  94:	100004b7          	lui	s1,0x10000
-  98:	200105b7          	lui	a1,0x20010
-  9c:	00048513          	mv	a0,s1
-{
-  a0:	04112623          	sw	ra,76(sp)
-  a4:	05212023          	sw	s2,64(sp)
-  a8:	04812423          	sw	s0,72(sp)
-  ac:	03312e23          	sw	s3,60(sp)
-  b0:	03412c23          	sw	s4,56(sp)
-  b4:	03512a23          	sw	s5,52(sp)
-  b8:	03612823          	sw	s6,48(sp)
-  bc:	03712623          	sw	s7,44(sp)
-  c0:	03812423          	sw	s8,40(sp)
-    uart_init(&uart0, (uint32_t *)UART0_BASE);
-  c4:	73c000ef          	jal	800 <uart_init>
-static inline void trig_init(void){ GPIO_DIR |= TRIG_MASK; GPIO_OUT &= ~TRIG_MASK; }
-  c8:	200207b7          	lui	a5,0x20020
-  cc:	0087a703          	lw	a4,8(a5) # 20020008 <__stack_top+0x10010008>
-  d0:	010006b7          	lui	a3,0x1000
-  d4:	00168693          	addi	a3,a3,1 # 1000001 <__dmem_size+0xff0001>
-  d8:	00d76733          	or	a4,a4,a3
-  dc:	00e7a423          	sw	a4,8(a5)
-  e0:	200206b7          	lui	a3,0x20020
-  e4:	0006a783          	lw	a5,0(a3) # 20020000 <__stack_top+0x10010000>
-  e8:	ff000737          	lui	a4,0xff000
-  ec:	ffe70713          	addi	a4,a4,-2 # fefffffe <__stack_top+0xeefefffe>
-  f0:	00e7f7b3          	and	a5,a5,a4
-    trig_init();
+10000700 <uart_rx_isr>:
+10000700:	fe010113          	addi	sp,sp,-32
+10000704:	00b12c23          	sw	a1,24(sp)
+10000708:	00a12e23          	sw	a0,28(sp)
+1000070c:	00d12823          	sw	a3,16(sp)
+10000710:	00e12623          	sw	a4,12(sp)
+10000714:	00f12423          	sw	a5,8(sp)
+10000718:	00c12a23          	sw	a2,20(sp)
+1000071c:	8f41a703          	lw	a4,-1804(gp) # 100009f4 <rx_head>
+10000720:	200086b7          	lui	a3,0x20008
+10000724:	0116c603          	lbu	a2,17(a3) # 20008011 <__stack_top+0xfff8011>
+10000728:	03f77513          	andi	a0,a4,63
+1000072c:	8b018793          	addi	a5,gp,-1872 # 100009b0 <rx_q>
+10000730:	00a787b3          	add	a5,a5,a0
+10000734:	0ff67613          	zext.b	a2,a2
+10000738:	00c78023          	sb	a2,0(a5)
+1000073c:	00170713          	addi	a4,a4,1
+10000740:	8ee1aa23          	sw	a4,-1804(gp) # 100009f4 <rx_head>
+10000744:	01c12503          	lw	a0,28(sp)
+10000748:	01812583          	lw	a1,24(sp)
+1000074c:	01412603          	lw	a2,20(sp)
+10000750:	01012683          	lw	a3,16(sp)
+10000754:	00c12703          	lw	a4,12(sp)
+10000758:	00812783          	lw	a5,8(sp)
+1000075c:	02010113          	addi	sp,sp,32
+10000760:	30200073          	mret
 
-    /* acilis self-test: acilis anahtariyla bilinen vektoru sifrele */
-    aes_key_expansion(POR_KEY);
-  f4:	00001537          	lui	a0,0x1
-static inline void trig_init(void){ GPIO_DIR |= TRIG_MASK; GPIO_OUT &= ~TRIG_MASK; }
-  f8:	00f6a023          	sw	a5,0(a3)
-    aes_key_expansion(POR_KEY);
-  fc:	90c50513          	addi	a0,a0,-1780 # 90c <POR_KEY>
- 100:	148000ef          	jal	248 <aes_key_expansion>
-    aes_encrypt(ST_PT, ct);
- 104:	01010913          	addi	s2,sp,16
- 108:	00001537          	lui	a0,0x1
- 10c:	00090593          	mv	a1,s2
- 110:	8fc50513          	addi	a0,a0,-1796 # 8fc <ST_PT>
- 114:	318000ef          	jal	42c <aes_encrypt>
-    ok = 1;
-    for (i=0;i<16;i++) if (ct[i]!=ST_CT[i]) ok=0;
- 118:	000016b7          	lui	a3,0x1
-    aes_encrypt(ST_PT, ct);
- 11c:	00090713          	mv	a4,s2
- 120:	8ec68693          	addi	a3,a3,-1812 # 8ec <ST_CT>
-    ok = 1;
- 124:	00100613          	li	a2,1
-    for (i=0;i<16;i++) if (ct[i]!=ST_CT[i]) ok=0;
- 128:	00074783          	lbu	a5,0(a4)
- 12c:	0006c583          	lbu	a1,0(a3)
- 130:	00170713          	addi	a4,a4,1
- 134:	00168693          	addi	a3,a3,1
- 138:	40b787b3          	sub	a5,a5,a1
- 13c:	0017b793          	seqz	a5,a5
- 140:	00f67633          	and	a2,a2,a5
- 144:	02010793          	addi	a5,sp,32
- 148:	fef710e3          	bne	a4,a5,128 <main+0x9c>
-    uart_transmit_byte(&uart0, ok ? 'R' : 'X');
- 14c:	fff60613          	addi	a2,a2,-1
- 150:	00667593          	andi	a1,a2,6
- 154:	05258593          	addi	a1,a1,82 # 20010052 <__stack_top+0x10000052>
- 158:	00048513          	mv	a0,s1
-static inline void trig_high(void){ GPIO_OUT |= TRIG_MASK; }
- 15c:	01000c37          	lui	s8,0x1000
-static inline void trig_low (void){ GPIO_OUT &= ~TRIG_MASK; }
- 160:	ff000bb7          	lui	s7,0xff000
-    uart_transmit_byte(&uart0, ok ? 'R' : 'X');
- 164:	6a4000ef          	jal	808 <uart_transmit_byte>
-static inline void trig_high(void){ GPIO_OUT |= TRIG_MASK; }
- 168:	001c0c13          	addi	s8,s8,1 # 1000001 <__dmem_size+0xff0001>
-static inline void trig_low (void){ GPIO_OUT &= ~TRIG_MASK; }
- 16c:	ffeb8b93          	addi	s7,s7,-2 # fefffffe <__stack_top+0xeefefffe>
+10000764 <uart_init>:
+10000764:	000107b7          	lui	a5,0x10
+10000768:	30479073          	csrw	mie,a5
+1000076c:	30046073          	csrsi	mstatus,8
+10000770:	00008067          	ret
 
-    for (;;) {
-        uint8_t cmd = uart_receive_byte(&uart0);
-        if (cmd == 'v') {
- 170:	07600993          	li	s3,118
-            uart_transmit_byte(&uart0, 'H');
-        } else if (cmd == 'k') {
- 174:	06b00a13          	li	s4,107
-            for (i=0;i<16;i++) buf[i]=uart_receive_byte(&uart0);
-            aes_key_expansion(buf);
-            uart_transmit_byte(&uart0, 'K');
-        } else if (cmd == 'p') {
- 178:	07000b13          	li	s6,112
-static inline void trig_high(void){ GPIO_OUT |= TRIG_MASK; }
- 17c:	20020ab7          	lui	s5,0x20020
-        uint8_t cmd = uart_receive_byte(&uart0);
- 180:	00048513          	mv	a0,s1
- 184:	6d0000ef          	jal	854 <uart_receive_byte>
-        if (cmd == 'v') {
- 188:	03350263          	beq	a0,s3,1ac <main+0x120>
-        } else if (cmd == 'k') {
- 18c:	09450663          	beq	a0,s4,218 <main+0x18c>
-        } else if (cmd == 'p') {
- 190:	03650663          	beq	a0,s6,1bc <main+0x130>
-            trig_high();                 /* <-- tetikleme penceresi basladi */
-            aes_encrypt(buf, ct);
-            trig_low();                  /* <-- tetikleme penceresi bitti */
-            for (i=0;i<16;i++) uart_transmit_byte(&uart0, ct[i]);
-        } else {
-            uart_transmit_byte(&uart0, 'E');
- 194:	00048513          	mv	a0,s1
- 198:	04500593          	li	a1,69
- 19c:	66c000ef          	jal	808 <uart_transmit_byte>
-        uint8_t cmd = uart_receive_byte(&uart0);
- 1a0:	00048513          	mv	a0,s1
- 1a4:	6b0000ef          	jal	854 <uart_receive_byte>
-        if (cmd == 'v') {
- 1a8:	ff3512e3          	bne	a0,s3,18c <main+0x100>
-            uart_transmit_byte(&uart0, 'H');
- 1ac:	04800593          	li	a1,72
- 1b0:	00048513          	mv	a0,s1
- 1b4:	654000ef          	jal	808 <uart_transmit_byte>
- 1b8:	fc9ff06f          	j	180 <main+0xf4>
- 1bc:	00010413          	mv	s0,sp
-            for (i=0;i<16;i++) buf[i]=uart_receive_byte(&uart0);
- 1c0:	00048513          	mv	a0,s1
- 1c4:	690000ef          	jal	854 <uart_receive_byte>
- 1c8:	00a40023          	sb	a0,0(s0)
- 1cc:	00140413          	addi	s0,s0,1
- 1d0:	fe8918e3          	bne	s2,s0,1c0 <main+0x134>
-static inline void trig_high(void){ GPIO_OUT |= TRIG_MASK; }
- 1d4:	000aa783          	lw	a5,0(s5) # 20020000 <__stack_top+0x10010000>
-            aes_encrypt(buf, ct);
- 1d8:	00090593          	mv	a1,s2
- 1dc:	00010513          	mv	a0,sp
-static inline void trig_high(void){ GPIO_OUT |= TRIG_MASK; }
- 1e0:	0187e7b3          	or	a5,a5,s8
- 1e4:	00faa023          	sw	a5,0(s5)
-            aes_encrypt(buf, ct);
- 1e8:	244000ef          	jal	42c <aes_encrypt>
-static inline void trig_low (void){ GPIO_OUT &= ~TRIG_MASK; }
- 1ec:	000aa783          	lw	a5,0(s5)
- 1f0:	00090413          	mv	s0,s2
- 1f4:	0177f7b3          	and	a5,a5,s7
- 1f8:	00faa023          	sw	a5,0(s5)
-            for (i=0;i<16;i++) uart_transmit_byte(&uart0, ct[i]);
- 1fc:	00044583          	lbu	a1,0(s0)
- 200:	00048513          	mv	a0,s1
- 204:	00140413          	addi	s0,s0,1
- 208:	600000ef          	jal	808 <uart_transmit_byte>
- 20c:	02010793          	addi	a5,sp,32
- 210:	fef416e3          	bne	s0,a5,1fc <main+0x170>
- 214:	f6dff06f          	j	180 <main+0xf4>
- 218:	00010413          	mv	s0,sp
-            for (i=0;i<16;i++) buf[i]=uart_receive_byte(&uart0);
- 21c:	00048513          	mv	a0,s1
- 220:	634000ef          	jal	854 <uart_receive_byte>
- 224:	00a40023          	sb	a0,0(s0)
- 228:	00140413          	addi	s0,s0,1
- 22c:	fe8918e3          	bne	s2,s0,21c <main+0x190>
-            aes_key_expansion(buf);
- 230:	00010513          	mv	a0,sp
- 234:	014000ef          	jal	248 <aes_key_expansion>
-            uart_transmit_byte(&uart0, 'K');
- 238:	00048513          	mv	a0,s1
- 23c:	04b00593          	li	a1,75
- 240:	5c8000ef          	jal	808 <uart_transmit_byte>
- 244:	f3dff06f          	j	180 <main+0xf4>
+10000774 <uart_putc>:
+10000774:	20008737          	lui	a4,0x20008
+10000778:	01270713          	addi	a4,a4,18 # 20008012 <__stack_top+0xfff8012>
+1000077c:	00074783          	lbu	a5,0(a4)
+10000780:	0027f793          	andi	a5,a5,2
+10000784:	fe079ce3          	bnez	a5,1000077c <uart_putc+0x8>
+10000788:	200087b7          	lui	a5,0x20008
+1000078c:	00a7a823          	sw	a0,16(a5) # 20008010 <__stack_top+0xfff8010>
+10000790:	00000013          	nop
+10000794:	00000013          	nop
+10000798:	00008067          	ret
 
-00000248 <aes_key_expansion>:
-{
- 248:	fb010113          	addi	sp,sp,-80
- 24c:	04912223          	sw	s1,68(sp)
-    for (i = 0; i < 16; i++) RoundKey[i] = key[i];
- 250:	100004b7          	lui	s1,0x10000
-{
- 254:	00050593          	mv	a1,a0
-    for (i = 0; i < 16; i++) RoundKey[i] = key[i];
- 258:	01000613          	li	a2,16
- 25c:	00848513          	addi	a0,s1,8 # 10000008 <RoundKey>
-{
- 260:	04812423          	sw	s0,72(sp)
- 264:	05212023          	sw	s2,64(sp)
- 268:	03312e23          	sw	s3,60(sp)
- 26c:	03412c23          	sw	s4,56(sp)
- 270:	03512a23          	sw	s5,52(sp)
- 274:	03612823          	sw	s6,48(sp)
- 278:	03712623          	sw	s7,44(sp)
- 27c:	03812423          	sw	s8,40(sp)
- 280:	03912223          	sw	s9,36(sp)
- 284:	04112623          	sw	ra,76(sp)
- 288:	03a12023          	sw	s10,32(sp)
- 28c:	01b12e23          	sw	s11,28(sp)
-    for (i = 0; i < 16; i++) RoundKey[i] = key[i];
- 290:	62c000ef          	jal	8bc <memcpy>
- 294:	00848413          	addi	s0,s1,8
- 298:	10000e37          	lui	t3,0x10000
- 29c:	0084c703          	lbu	a4,8(s1)
- 2a0:	00344603          	lbu	a2,3(s0)
- 2a4:	00744c03          	lbu	s8,7(s0)
- 2a8:	00b44b83          	lbu	s7,11(s0)
- 2ac:	00f44383          	lbu	t2,15(s0)
- 2b0:	00244503          	lbu	a0,2(s0)
- 2b4:	00644b03          	lbu	s6,6(s0)
- 2b8:	00a44a83          	lbu	s5,10(s0)
- 2bc:	00e44283          	lbu	t0,14(s0)
- 2c0:	00144883          	lbu	a7,1(s0)
- 2c4:	00544a03          	lbu	s4,5(s0)
- 2c8:	00944983          	lbu	s3,9(s0)
- 2cc:	00d44f83          	lbu	t6,13(s0)
- 2d0:	00444903          	lbu	s2,4(s0)
- 2d4:	00844c83          	lbu	s9,8(s0)
- 2d8:	00c44f03          	lbu	t5,12(s0)
- 2dc:	018e0e13          	addi	t3,t3,24 # 10000018 <RoundKey+0x10>
-    for (i = 4; i < 44; i++) {
- 2e0:	00400e93          	li	t4,4
- 2e4:	0980006f          	j	37c <aes_key_expansion+0x134>
-            t[2]=sbox[t[3]]; t[3]=sbox[tmp];
- 2e8:	00c12683          	lw	a3,12(sp)
-            uint8_t tmp=t[0]; t[0]=sbox[t[1]]^rcon[i/4]; t[1]=sbox[t[2]];
- 2ec:	00034783          	lbu	a5,0(t1)
- 2f0:	000dc303          	lbu	t1,0(s11)
- 2f4:	000d4803          	lbu	a6,0(s10)
-            t[2]=sbox[t[3]]; t[3]=sbox[tmp];
- 2f8:	0004c583          	lbu	a1,0(s1)
- 2fc:	0006c683          	lbu	a3,0(a3)
-            uint8_t tmp=t[0]; t[0]=sbox[t[1]]^rcon[i/4]; t[1]=sbox[t[2]];
- 300:	0067c7b3          	xor	a5,a5,t1
-        RoundKey[i*4+0]=RoundKey[(i-4)*4+0]^t[0];
- 304:	00f747b3          	xor	a5,a4,a5
-        RoundKey[i*4+1]=RoundKey[(i-4)*4+1]^t[1];
- 308:	01184833          	xor	a6,a6,a7
-        RoundKey[i*4+2]=RoundKey[(i-4)*4+2]^t[2];
- 30c:	00a5c5b3          	xor	a1,a1,a0
-        RoundKey[i*4+3]=RoundKey[(i-4)*4+3]^t[3];
- 310:	00c6c6b3          	xor	a3,a3,a2
-        RoundKey[i*4+0]=RoundKey[(i-4)*4+0]^t[0];
- 314:	0ff7f793          	zext.b	a5,a5
-        RoundKey[i*4+1]=RoundKey[(i-4)*4+1]^t[1];
- 318:	0ff87813          	zext.b	a6,a6
-        RoundKey[i*4+2]=RoundKey[(i-4)*4+2]^t[2];
- 31c:	0ff5f593          	zext.b	a1,a1
-        RoundKey[i*4+3]=RoundKey[(i-4)*4+3]^t[3];
- 320:	0ff6f693          	zext.b	a3,a3
-        RoundKey[i*4+0]=RoundKey[(i-4)*4+0]^t[0];
- 324:	00fe0023          	sb	a5,0(t3)
-        RoundKey[i*4+1]=RoundKey[(i-4)*4+1]^t[1];
- 328:	010e00a3          	sb	a6,1(t3)
-        RoundKey[i*4+2]=RoundKey[(i-4)*4+2]^t[2];
- 32c:	00be0123          	sb	a1,2(t3)
-        RoundKey[i*4+3]=RoundKey[(i-4)*4+3]^t[3];
- 330:	00de01a3          	sb	a3,3(t3)
-    for (i = 4; i < 44; i++) {
- 334:	001e8e93          	addi	t4,t4,1
- 338:	004e0e13          	addi	t3,t3,4
-{
- 33c:	00090713          	mv	a4,s2
- 340:	000a0893          	mv	a7,s4
- 344:	000b0513          	mv	a0,s6
- 348:	000c0613          	mv	a2,s8
- 34c:	000c8913          	mv	s2,s9
- 350:	00098a13          	mv	s4,s3
- 354:	000a8b13          	mv	s6,s5
- 358:	000b8c13          	mv	s8,s7
- 35c:	000f0c93          	mv	s9,t5
- 360:	000f8993          	mv	s3,t6
- 364:	00028a93          	mv	s5,t0
- 368:	00038b93          	mv	s7,t2
- 36c:	00078f13          	mv	t5,a5
- 370:	00080f93          	mv	t6,a6
- 374:	00058293          	mv	t0,a1
- 378:	00068393          	mv	t2,a3
-            uint8_t tmp=t[0]; t[0]=sbox[t[1]]^rcon[i/4]; t[1]=sbox[t[2]];
- 37c:	000017b7          	lui	a5,0x1
- 380:	91c78793          	addi	a5,a5,-1764 # 91c <sbox>
- 384:	000015b7          	lui	a1,0x1
- 388:	402ed693          	srai	a3,t4,0x2
- 38c:	8e058313          	addi	t1,a1,-1824 # 8e0 <rcon.0>
- 390:	01f78db3          	add	s11,a5,t6
- 394:	00578d33          	add	s10,a5,t0
-            t[2]=sbox[t[3]]; t[3]=sbox[tmp];
- 398:	007784b3          	add	s1,a5,t2
- 39c:	01e787b3          	add	a5,a5,t5
-            uint8_t tmp=t[0]; t[0]=sbox[t[1]]^rcon[i/4]; t[1]=sbox[t[2]];
- 3a0:	00d30333          	add	t1,t1,a3
-            t[2]=sbox[t[3]]; t[3]=sbox[tmp];
- 3a4:	00f12623          	sw	a5,12(sp)
-        RoundKey[i*4+1]=RoundKey[(i-4)*4+1]^t[1];
- 3a8:	01f8c833          	xor	a6,a7,t6
-        RoundKey[i*4+0]=RoundKey[(i-4)*4+0]^t[0];
- 3ac:	01e747b3          	xor	a5,a4,t5
-        RoundKey[i*4+2]=RoundKey[(i-4)*4+2]^t[2];
- 3b0:	00a2c5b3          	xor	a1,t0,a0
-        RoundKey[i*4+3]=RoundKey[(i-4)*4+3]^t[3];
- 3b4:	00c3c6b3          	xor	a3,t2,a2
-        if (i % 4 == 0) {
- 3b8:	003ef413          	andi	s0,t4,3
-        RoundKey[i*4+0]=RoundKey[(i-4)*4+0]^t[0];
- 3bc:	0ff7f793          	zext.b	a5,a5
-        RoundKey[i*4+1]=RoundKey[(i-4)*4+1]^t[1];
- 3c0:	0ff87813          	zext.b	a6,a6
-        RoundKey[i*4+2]=RoundKey[(i-4)*4+2]^t[2];
- 3c4:	0ff5f593          	zext.b	a1,a1
-        RoundKey[i*4+3]=RoundKey[(i-4)*4+3]^t[3];
- 3c8:	0ff6f693          	zext.b	a3,a3
-        if (i % 4 == 0) {
- 3cc:	f0040ee3          	beqz	s0,2e8 <aes_key_expansion+0xa0>
-        RoundKey[i*4+0]=RoundKey[(i-4)*4+0]^t[0];
- 3d0:	00fe0023          	sb	a5,0(t3)
-        RoundKey[i*4+1]=RoundKey[(i-4)*4+1]^t[1];
- 3d4:	010e00a3          	sb	a6,1(t3)
-        RoundKey[i*4+2]=RoundKey[(i-4)*4+2]^t[2];
- 3d8:	00be0123          	sb	a1,2(t3)
-        RoundKey[i*4+3]=RoundKey[(i-4)*4+3]^t[3];
- 3dc:	00de01a3          	sb	a3,3(t3)
-    for (i = 4; i < 44; i++) {
- 3e0:	001e8e93          	addi	t4,t4,1
- 3e4:	02c00713          	li	a4,44
- 3e8:	004e0e13          	addi	t3,t3,4
- 3ec:	f4ee98e3          	bne	t4,a4,33c <aes_key_expansion+0xf4>
-}
- 3f0:	04c12083          	lw	ra,76(sp)
- 3f4:	04812403          	lw	s0,72(sp)
- 3f8:	04412483          	lw	s1,68(sp)
- 3fc:	04012903          	lw	s2,64(sp)
- 400:	03c12983          	lw	s3,60(sp)
- 404:	03812a03          	lw	s4,56(sp)
- 408:	03412a83          	lw	s5,52(sp)
- 40c:	03012b03          	lw	s6,48(sp)
- 410:	02c12b83          	lw	s7,44(sp)
- 414:	02812c03          	lw	s8,40(sp)
- 418:	02412c83          	lw	s9,36(sp)
- 41c:	02012d03          	lw	s10,32(sp)
- 420:	01c12d83          	lw	s11,28(sp)
- 424:	05010113          	addi	sp,sp,80
- 428:	00008067          	ret
-
-0000042c <aes_encrypt>:
-{
- 42c:	fe010113          	addi	sp,sp,-32
- 430:	00812e23          	sw	s0,28(sp)
- 434:	00912c23          	sw	s1,24(sp)
- 438:	01212a23          	sw	s2,20(sp)
- 43c:	01312823          	sw	s3,16(sp)
- 440:	01412623          	sw	s4,12(sp)
- 444:	01512423          	sw	s5,8(sp)
- 448:	01612223          	sw	s6,4(sp)
- 44c:	00058313          	mv	t1,a1
- 450:	01050693          	addi	a3,a0,16
- 454:	00058793          	mv	a5,a1
-    for (i=0;i<16;i++) out[i]=in[i];
- 458:	00054703          	lbu	a4,0(a0)
- 45c:	00150513          	addi	a0,a0,1
- 460:	00178793          	addi	a5,a5,1
- 464:	fee78fa3          	sb	a4,-1(a5)
- 468:	fea698e3          	bne	a3,a0,458 <aes_encrypt+0x2c>
- 46c:	100007b7          	lui	a5,0x10000
- 470:	00878f13          	addi	t5,a5,8 # 10000008 <RoundKey>
- 474:	010f0e13          	addi	t3,t5,16
- 478:	00878793          	addi	a5,a5,8
- 47c:	00058713          	mv	a4,a1
-    int i; for (i=0;i<16;i++) s[i] ^= RoundKey[round*16+i];
- 480:	00074683          	lbu	a3,0(a4)
- 484:	0007c603          	lbu	a2,0(a5)
- 488:	00178793          	addi	a5,a5,1
- 48c:	00170713          	addi	a4,a4,1
- 490:	00c6c6b3          	xor	a3,a3,a2
- 494:	fed70fa3          	sb	a3,-1(a4)
- 498:	fefe14e3          	bne	t3,a5,480 <aes_encrypt+0x54>
- 49c:	000018b7          	lui	a7,0x1
- 4a0:	01000e93          	li	t4,16
- 4a4:	91c88893          	addi	a7,a7,-1764 # 91c <sbox>
- 4a8:	01d58533          	add	a0,a1,t4
-    for (round=1; round<10; round++){
- 4ac:	0a000f93          	li	t6,160
-    for (i=0;i<16;i++) out[i]=in[i];
- 4b0:	00058793          	mv	a5,a1
-static void sub_bytes(uint8_t *s){ int i; for(i=0;i<16;i++) s[i]=sbox[s[i]]; }
- 4b4:	0007c703          	lbu	a4,0(a5)
- 4b8:	00178793          	addi	a5,a5,1
- 4bc:	00e88733          	add	a4,a7,a4
- 4c0:	00074703          	lbu	a4,0(a4)
- 4c4:	fee78fa3          	sb	a4,-1(a5)
- 4c8:	fef516e3          	bne	a0,a5,4b4 <aes_encrypt+0x88>
-    t=s[15]; s[15]=s[11]; s[11]=s[7]; s[7]=s[3]; s[3]=t;
- 4cc:	00b5c783          	lbu	a5,11(a1)
-    t=s[1]; s[1]=s[5]; s[5]=s[9]; s[9]=s[13]; s[13]=t;
- 4d0:	0015ca03          	lbu	s4,1(a1)
- 4d4:	00d5c983          	lbu	s3,13(a1)
- 4d8:	0095c903          	lbu	s2,9(a1)
- 4dc:	0055c483          	lbu	s1,5(a1)
-    t=s[2]; s[2]=s[10]; s[10]=t; t=s[6]; s[6]=s[14]; s[14]=t;
- 4e0:	0025c403          	lbu	s0,2(a1)
- 4e4:	00a5c383          	lbu	t2,10(a1)
- 4e8:	0065c283          	lbu	t0,6(a1)
- 4ec:	00e5c803          	lbu	a6,14(a1)
-    t=s[15]; s[15]=s[11]; s[11]=s[7]; s[7]=s[3]; s[3]=t;
- 4f0:	00f5c603          	lbu	a2,15(a1)
- 4f4:	0035c683          	lbu	a3,3(a1)
- 4f8:	0075c703          	lbu	a4,7(a1)
- 4fc:	00f587a3          	sb	a5,15(a1)
-    t=s[1]; s[1]=s[5]; s[5]=s[9]; s[9]=s[13]; s[13]=t;
- 500:	014586a3          	sb	s4,13(a1)
- 504:	013584a3          	sb	s3,9(a1)
- 508:	012582a3          	sb	s2,5(a1)
- 50c:	009580a3          	sb	s1,1(a1)
-    t=s[2]; s[2]=s[10]; s[10]=t; t=s[6]; s[6]=s[14]; s[14]=t;
- 510:	00858523          	sb	s0,10(a1)
- 514:	00758123          	sb	t2,2(a1)
- 518:	00558723          	sb	t0,14(a1)
- 51c:	01058323          	sb	a6,6(a1)
-    t=s[15]; s[15]=s[11]; s[11]=s[7]; s[7]=s[3]; s[3]=t;
- 520:	00c581a3          	sb	a2,3(a1)
- 524:	00d583a3          	sb	a3,7(a1)
- 528:	00e585a3          	sb	a4,11(a1)
- 52c:	00058793          	mv	a5,a1
-        uint8_t *p=s+4*c, a0=p[0],a1=p[1],a2=p[2],a3=p[3], h=a0^a1^a2^a3;
- 530:	0007c403          	lbu	s0,0(a5)
- 534:	0017c803          	lbu	a6,1(a5)
- 538:	0027c283          	lbu	t0,2(a5)
- 53c:	0037c383          	lbu	t2,3(a5)
- 540:	01044a33          	xor	s4,s0,a6
-        p[0]^=h^xtime(a0^a1); p[1]^=h^xtime(a1^a2);
- 544:	00584ab3          	xor	s5,a6,t0
- 548:	0072c933          	xor	s2,t0,t2
-        p[2]^=h^xtime(a2^a3); p[3]^=h^xtime(a3^a0);
- 54c:	007449b3          	xor	s3,s0,t2
-static inline uint8_t xtime(uint8_t x){ return (uint8_t)((x<<1) ^ (((x>>7)&1)*0x1b)); }
- 550:	007a5493          	srli	s1,s4,0x7
- 554:	0079d613          	srli	a2,s3,0x7
- 558:	00795693          	srli	a3,s2,0x7
- 55c:	007ad713          	srli	a4,s5,0x7
- 560:	409004b3          	neg	s1,s1
- 564:	40c00633          	neg	a2,a2
- 568:	40d006b3          	neg	a3,a3
- 56c:	40e00733          	neg	a4,a4
- 570:	001a1b13          	slli	s6,s4,0x1
- 574:	01b4f493          	andi	s1,s1,27
-        uint8_t *p=s+4*c, a0=p[0],a1=p[1],a2=p[2],a3=p[3], h=a0^a1^a2^a3;
- 578:	012a4a33          	xor	s4,s4,s2
-static inline uint8_t xtime(uint8_t x){ return (uint8_t)((x<<1) ^ (((x>>7)&1)*0x1b)); }
- 57c:	01b67613          	andi	a2,a2,27
- 580:	00199993          	slli	s3,s3,0x1
- 584:	01b6f693          	andi	a3,a3,27
- 588:	00191913          	slli	s2,s2,0x1
- 58c:	01b77713          	andi	a4,a4,27
- 590:	001a9a93          	slli	s5,s5,0x1
- 594:	0164c4b3          	xor	s1,s1,s6
-        p[0]^=h^xtime(a0^a1); p[1]^=h^xtime(a1^a2);
- 598:	01444433          	xor	s0,s0,s4
-        p[2]^=h^xtime(a2^a3); p[3]^=h^xtime(a3^a0);
- 59c:	0143c3b3          	xor	t2,t2,s4
-static inline uint8_t xtime(uint8_t x){ return (uint8_t)((x<<1) ^ (((x>>7)&1)*0x1b)); }
- 5a0:	01364633          	xor	a2,a2,s3
- 5a4:	0126c6b3          	xor	a3,a3,s2
-        p[2]^=h^xtime(a2^a3); p[3]^=h^xtime(a3^a0);
- 5a8:	0142c2b3          	xor	t0,t0,s4
-        p[0]^=h^xtime(a0^a1); p[1]^=h^xtime(a1^a2);
- 5ac:	01484833          	xor	a6,a6,s4
-static inline uint8_t xtime(uint8_t x){ return (uint8_t)((x<<1) ^ (((x>>7)&1)*0x1b)); }
- 5b0:	01574733          	xor	a4,a4,s5
-        p[0]^=h^xtime(a0^a1); p[1]^=h^xtime(a1^a2);
- 5b4:	0084c4b3          	xor	s1,s1,s0
-        p[2]^=h^xtime(a2^a3); p[3]^=h^xtime(a3^a0);
- 5b8:	00764633          	xor	a2,a2,t2
- 5bc:	0056c6b3          	xor	a3,a3,t0
-        p[0]^=h^xtime(a0^a1); p[1]^=h^xtime(a1^a2);
- 5c0:	01074733          	xor	a4,a4,a6
- 5c4:	00978023          	sb	s1,0(a5)
-        p[2]^=h^xtime(a2^a3); p[3]^=h^xtime(a3^a0);
- 5c8:	00c781a3          	sb	a2,3(a5)
- 5cc:	00d78123          	sb	a3,2(a5)
-        p[0]^=h^xtime(a0^a1); p[1]^=h^xtime(a1^a2);
- 5d0:	00e780a3          	sb	a4,1(a5)
-    int c; for(c=0;c<4;c++){
- 5d4:	00478793          	addi	a5,a5,4
- 5d8:	f4f51ce3          	bne	a0,a5,530 <aes_encrypt+0x104>
- 5dc:	000e0693          	mv	a3,t3
- 5e0:	00058793          	mv	a5,a1
-    int i; for (i=0;i<16;i++) s[i] ^= RoundKey[round*16+i];
- 5e4:	0007c703          	lbu	a4,0(a5)
- 5e8:	0006c603          	lbu	a2,0(a3)
- 5ec:	00178793          	addi	a5,a5,1
- 5f0:	00168693          	addi	a3,a3,1
- 5f4:	00c74733          	xor	a4,a4,a2
- 5f8:	fee78fa3          	sb	a4,-1(a5)
- 5fc:	fef514e3          	bne	a0,a5,5e4 <aes_encrypt+0x1b8>
-    for (round=1; round<10; round++){
- 600:	010e8e93          	addi	t4,t4,16
- 604:	010e0e13          	addi	t3,t3,16
- 608:	ebfe94e3          	bne	t4,t6,4b0 <aes_encrypt+0x84>
- 60c:	00058793          	mv	a5,a1
-static void sub_bytes(uint8_t *s){ int i; for(i=0;i<16;i++) s[i]=sbox[s[i]]; }
- 610:	0007c703          	lbu	a4,0(a5)
- 614:	00178793          	addi	a5,a5,1
- 618:	00e88733          	add	a4,a7,a4
- 61c:	00074703          	lbu	a4,0(a4)
- 620:	fee78fa3          	sb	a4,-1(a5)
- 624:	fef516e3          	bne	a0,a5,610 <aes_encrypt+0x1e4>
-    t=s[1]; s[1]=s[5]; s[5]=s[9]; s[9]=s[13]; s[13]=t;
- 628:	0015c783          	lbu	a5,1(a1)
- 62c:	00d5c383          	lbu	t2,13(a1)
- 630:	0095c283          	lbu	t0,9(a1)
- 634:	0055cf83          	lbu	t6,5(a1)
-    t=s[2]; s[2]=s[10]; s[10]=t; t=s[6]; s[6]=s[14]; s[14]=t;
- 638:	0025ce83          	lbu	t4,2(a1)
- 63c:	00a5ce03          	lbu	t3,10(a1)
- 640:	0065c883          	lbu	a7,6(a1)
- 644:	00e5c803          	lbu	a6,14(a1)
-    t=s[15]; s[15]=s[11]; s[11]=s[7]; s[7]=s[3]; s[3]=t;
- 648:	00f5c503          	lbu	a0,15(a1)
- 64c:	0035c603          	lbu	a2,3(a1)
- 650:	0075c683          	lbu	a3,7(a1)
- 654:	00b5c703          	lbu	a4,11(a1)
-    t=s[1]; s[1]=s[5]; s[5]=s[9]; s[9]=s[13]; s[13]=t;
- 658:	00f586a3          	sb	a5,13(a1)
- 65c:	0b0f0f13          	addi	t5,t5,176
- 660:	007584a3          	sb	t2,9(a1)
- 664:	005582a3          	sb	t0,5(a1)
- 668:	01f580a3          	sb	t6,1(a1)
-    t=s[2]; s[2]=s[10]; s[10]=t; t=s[6]; s[6]=s[14]; s[14]=t;
- 66c:	01d58523          	sb	t4,10(a1)
- 670:	01c58123          	sb	t3,2(a1)
- 674:	01158723          	sb	a7,14(a1)
- 678:	01058323          	sb	a6,6(a1)
-    t=s[15]; s[15]=s[11]; s[11]=s[7]; s[7]=s[3]; s[3]=t;
- 67c:	00a581a3          	sb	a0,3(a1)
- 680:	00c583a3          	sb	a2,7(a1)
- 684:	00d585a3          	sb	a3,11(a1)
- 688:	00e587a3          	sb	a4,15(a1)
-    int i; for (i=0;i<16;i++) s[i] ^= RoundKey[round*16+i];
- 68c:	8a818793          	addi	a5,gp,-1880 # 100000a8 <RoundKey+0xa0>
- 690:	00034703          	lbu	a4,0(t1)
- 694:	0007c683          	lbu	a3,0(a5)
- 698:	00178793          	addi	a5,a5,1
- 69c:	00130313          	addi	t1,t1,1
- 6a0:	00d74733          	xor	a4,a4,a3
- 6a4:	fee30fa3          	sb	a4,-1(t1)
- 6a8:	feff14e3          	bne	t5,a5,690 <aes_encrypt+0x264>
-}
- 6ac:	01c12403          	lw	s0,28(sp)
- 6b0:	01812483          	lw	s1,24(sp)
- 6b4:	01412903          	lw	s2,20(sp)
- 6b8:	01012983          	lw	s3,16(sp)
- 6bc:	00c12a03          	lw	s4,12(sp)
- 6c0:	00812a83          	lw	s5,8(sp)
- 6c4:	00412b03          	lw	s6,4(sp)
- 6c8:	02010113          	addi	sp,sp,32
- 6cc:	00008067          	ret
-
-000006d0 <_exit>:
-    buf[0] = uart_receive_byte(&uart0);
-    return 1;
-}
-
-void _exit(int code)
-{
- 6d0:	ff010113          	addi	sp,sp,-16
-    uart_wait_tx_idle(&uart0);
- 6d4:	100007b7          	lui	a5,0x10000
-{
- 6d8:	00812423          	sw	s0,8(sp)
- 6dc:	00050413          	mv	s0,a0
-    uart_wait_tx_idle(&uart0);
- 6e0:	00078513          	mv	a0,a5
-{
- 6e4:	00112623          	sw	ra,12(sp)
-    uart_wait_tx_idle(&uart0);
- 6e8:	180000ef          	jal	868 <uart_wait_tx_idle>
-    } while (hi != hi2);
-    return ((uint64_t)hi << 32) | lo;
-}
-
-// Ends a simulation with an exit code (no effect on the board)
-static inline void hornet_exit(uint32_t code) { SYSCTL_EXIT = code; }
- 6ec:	200307b7          	lui	a5,0x20030
- 6f0:	0087a023          	sw	s0,0(a5) # 20030000 <__stack_top+0x10020000>
-    hornet_exit((uint32_t)code);
-    for (;;)
-        __asm__ volatile ("wfi");
- 6f4:	10500073          	wfi
- 6f8:	10500073          	wfi
-    for (;;)
- 6fc:	ff9ff06f          	j	6f4 <_exit+0x24>
-
-00000700 <hornet_trap>:
-        uart_transmit_byte(&uart0, "0123456789abcdef"[(v >> i) & 0xf]);
-}
-
-// Default handler for traps nobody expected (mtvec set by crt0)
-__attribute__((weak)) void hornet_trap(uint32_t mcause, uint32_t mepc, uint32_t mtval)
-{
- 700:	fe010113          	addi	sp,sp,-32
- 704:	00812c23          	sw	s0,24(sp)
-    uart_puts(&uart0, "\r\nTRAP mcause=");
- 708:	000017b7          	lui	a5,0x1
- 70c:	10000437          	lui	s0,0x10000
-{
- 710:	00912a23          	sw	s1,20(sp)
- 714:	01212823          	sw	s2,16(sp)
- 718:	01512223          	sw	s5,4(sp)
- 71c:	00050913          	mv	s2,a0
- 720:	00058a93          	mv	s5,a1
-    uart_puts(&uart0, "\r\nTRAP mcause=");
- 724:	00040513          	mv	a0,s0
- 728:	a1c78593          	addi	a1,a5,-1508 # a1c <sbox+0x100>
- 72c:	000014b7          	lui	s1,0x1
-{
- 730:	01312623          	sw	s3,12(sp)
- 734:	01412423          	sw	s4,8(sp)
- 738:	01612023          	sw	s6,0(sp)
- 73c:	00112e23          	sw	ra,28(sp)
- 740:	00060993          	mv	s3,a2
- 744:	a4048493          	addi	s1,s1,-1472 # a40 <sbox+0x124>
-    uart_puts(&uart0, "\r\nTRAP mcause=");
- 748:	0dc000ef          	jal	824 <uart_puts>
-    for (int i = 28; i >= 0; i -= 4)
- 74c:	01c00a13          	li	s4,28
- 750:	ffc00b13          	li	s6,-4
-        uart_transmit_byte(&uart0, "0123456789abcdef"[(v >> i) & 0xf]);
- 754:	014957b3          	srl	a5,s2,s4
- 758:	00f7f793          	andi	a5,a5,15
- 75c:	00f487b3          	add	a5,s1,a5
- 760:	0007c583          	lbu	a1,0(a5)
- 764:	00040513          	mv	a0,s0
-    for (int i = 28; i >= 0; i -= 4)
- 768:	ffca0a13          	addi	s4,s4,-4
-        uart_transmit_byte(&uart0, "0123456789abcdef"[(v >> i) & 0xf]);
- 76c:	09c000ef          	jal	808 <uart_transmit_byte>
-    for (int i = 28; i >= 0; i -= 4)
- 770:	ff6a12e3          	bne	s4,s6,754 <hornet_trap+0x54>
-    put_hex(mcause);
-    uart_puts(&uart0, " mepc=");
- 774:	000015b7          	lui	a1,0x1
- 778:	a2c58593          	addi	a1,a1,-1492 # a2c <sbox+0x110>
- 77c:	00040513          	mv	a0,s0
- 780:	0a4000ef          	jal	824 <uart_puts>
-    for (int i = 28; i >= 0; i -= 4)
- 784:	01c00a13          	li	s4,28
- 788:	ffc00b13          	li	s6,-4
-        uart_transmit_byte(&uart0, "0123456789abcdef"[(v >> i) & 0xf]);
- 78c:	014ad7b3          	srl	a5,s5,s4
- 790:	00f7f793          	andi	a5,a5,15
- 794:	00f487b3          	add	a5,s1,a5
- 798:	0007c583          	lbu	a1,0(a5)
- 79c:	00040513          	mv	a0,s0
-    for (int i = 28; i >= 0; i -= 4)
- 7a0:	ffca0a13          	addi	s4,s4,-4
-        uart_transmit_byte(&uart0, "0123456789abcdef"[(v >> i) & 0xf]);
- 7a4:	064000ef          	jal	808 <uart_transmit_byte>
-    for (int i = 28; i >= 0; i -= 4)
- 7a8:	ff6a12e3          	bne	s4,s6,78c <hornet_trap+0x8c>
-    put_hex(mepc);
-    uart_puts(&uart0, " mtval=");
- 7ac:	000015b7          	lui	a1,0x1
- 7b0:	a3458593          	addi	a1,a1,-1484 # a34 <sbox+0x118>
- 7b4:	00040513          	mv	a0,s0
- 7b8:	06c000ef          	jal	824 <uart_puts>
-    for (int i = 28; i >= 0; i -= 4)
- 7bc:	01c00a13          	li	s4,28
- 7c0:	ffc00a93          	li	s5,-4
-        uart_transmit_byte(&uart0, "0123456789abcdef"[(v >> i) & 0xf]);
- 7c4:	0149d7b3          	srl	a5,s3,s4
- 7c8:	00f7f793          	andi	a5,a5,15
- 7cc:	00f487b3          	add	a5,s1,a5
- 7d0:	0007c583          	lbu	a1,0(a5)
- 7d4:	00040513          	mv	a0,s0
-    for (int i = 28; i >= 0; i -= 4)
- 7d8:	ffca0a13          	addi	s4,s4,-4
-        uart_transmit_byte(&uart0, "0123456789abcdef"[(v >> i) & 0xf]);
- 7dc:	02c000ef          	jal	808 <uart_transmit_byte>
-    for (int i = 28; i >= 0; i -= 4)
- 7e0:	ff5a12e3          	bne	s4,s5,7c4 <hornet_trap+0xc4>
-    put_hex(mtval);
-    uart_puts(&uart0, "\r\n");
- 7e4:	000015b7          	lui	a1,0x1
- 7e8:	00040513          	mv	a0,s0
- 7ec:	a3c58593          	addi	a1,a1,-1476 # a3c <sbox+0x120>
- 7f0:	034000ef          	jal	824 <uart_puts>
-    _exit(0x100 | (mcause & 0xff));
- 7f4:	0ff97513          	zext.b	a0,s2
- 7f8:	10056513          	ori	a0,a0,256
- 7fc:	ed5ff0ef          	jal	6d0 <_exit>
-
-00000800 <uart_init>:
-
-uart uart0 = { (uint32_t *)UART0_BASE };
-
-void uart_init(uart *uart_ptr, uint32_t *base_addr)
-{
-    uart_ptr->base_addr = base_addr;
- 800:	00b52023          	sw	a1,0(a0)
-}
- 804:	00008067          	ret
-
-00000808 <uart_transmit_byte>:
-    UART_REG(uart_ptr, UART_DIV_OFFSET) = hornet_clk_freq() / baud;
-}
-
-void uart_transmit_byte(uart *uart_ptr, const uint8_t data)
-{
-    while (UART_REG(uart_ptr, UART_STATUS_OFFSET) & UART_TX_FULL)
- 808:	00052683          	lw	a3,0(a0)
- 80c:	00468713          	addi	a4,a3,4
- 810:	00072783          	lw	a5,0(a4)
- 814:	0027f793          	andi	a5,a5,2
- 818:	fe079ce3          	bnez	a5,810 <uart_transmit_byte+0x8>
-        ;
-    UART_REG(uart_ptr, UART_DATA_OFFSET) = data;
- 81c:	00b6a023          	sw	a1,0(a3)
-}
- 820:	00008067          	ret
-
-00000824 <uart_puts>:
-    }
-}
-
-void uart_puts(uart *uart_ptr, char const *str)
-{
-    while (*str)
- 824:	0005c683          	lbu	a3,0(a1)
- 828:	02068463          	beqz	a3,850 <uart_puts+0x2c>
-    while (UART_REG(uart_ptr, UART_STATUS_OFFSET) & UART_TX_FULL)
- 82c:	00052603          	lw	a2,0(a0)
- 830:	00460713          	addi	a4,a2,4
-        uart_transmit_byte(uart_ptr, *str++);
- 834:	00158593          	addi	a1,a1,1
-    while (UART_REG(uart_ptr, UART_STATUS_OFFSET) & UART_TX_FULL)
- 838:	00072783          	lw	a5,0(a4)
- 83c:	0027f793          	andi	a5,a5,2
- 840:	fe079ce3          	bnez	a5,838 <uart_puts+0x14>
-    UART_REG(uart_ptr, UART_DATA_OFFSET) = data;
- 844:	00d62023          	sw	a3,0(a2)
-    while (*str)
- 848:	0005c683          	lbu	a3,0(a1)
- 84c:	fe0694e3          	bnez	a3,834 <uart_puts+0x10>
-}
- 850:	00008067          	ret
-
-00000854 <uart_receive_byte>:
-
-uint8_t uart_receive_byte(uart *uart_ptr)
-{
-    uint32_t v;
-    do {
-        v = UART_REG(uart_ptr, UART_DATA_OFFSET);
- 854:	00052783          	lw	a5,0(a0)
- 858:	0007a503          	lw	a0,0(a5)
-    } while (v & 0x80000000u);
- 85c:	fe054ee3          	bltz	a0,858 <uart_receive_byte+0x4>
-    return (uint8_t)v;
-}
- 860:	0ff57513          	zext.b	a0,a0
- 864:	00008067          	ret
-
-00000868 <uart_wait_tx_idle>:
-    return (v & 0x80000000u) ? -1 : (int)(v & 0xff);
-}
-
-void uart_wait_tx_idle(uart *uart_ptr)
-{
-    while (!(UART_REG(uart_ptr, UART_STATUS_OFFSET) & UART_TX_IDLE))
- 868:	00052703          	lw	a4,0(a0)
- 86c:	00470713          	addi	a4,a4,4
- 870:	00072783          	lw	a5,0(a4)
- 874:	0047f793          	andi	a5,a5,4
- 878:	fe078ce3          	beqz	a5,870 <uart_wait_tx_idle+0x8>
-        ;
-}
- 87c:	00008067          	ret
-
-00000880 <exit>:
- 880:	ff010113          	addi	sp,sp,-16
- 884:	00812423          	sw	s0,8(sp)
- 888:	00112623          	sw	ra,12(sp)
- 88c:	00000793          	li	a5,0
- 890:	00050413          	mv	s0,a0
- 894:	00078863          	beqz	a5,8a4 <exit+0x24>
- 898:	00000593          	li	a1,0
- 89c:	00000097          	auipc	ra,0x0
- 8a0:	000000e7          	jalr	zero # 0 <_start>
- 8a4:	0ffff797          	auipc	a5,0xffff
- 8a8:	7607a783          	lw	a5,1888(a5) # 10000004 <__stdio_exit_handler>
- 8ac:	00078463          	beqz	a5,8b4 <exit+0x34>
- 8b0:	000780e7          	jalr	a5
- 8b4:	00040513          	mv	a0,s0
- 8b8:	e19ff0ef          	jal	6d0 <_exit>
-
-000008bc <memcpy>:
- 8bc:	00050313          	mv	t1,a0
- 8c0:	00060e63          	beqz	a2,8dc <memcpy+0x20>
- 8c4:	00058383          	lb	t2,0(a1)
- 8c8:	00730023          	sb	t2,0(t1)
- 8cc:	fff60613          	addi	a2,a2,-1
- 8d0:	00130313          	addi	t1,t1,1
- 8d4:	00158593          	addi	a1,a1,1
- 8d8:	fe0616e3          	bnez	a2,8c4 <memcpy+0x8>
- 8dc:	00008067          	ret
+1000079c <uart_getc>:
+1000079c:	8f01a703          	lw	a4,-1808(gp) # 100009f0 <rx_tail>
+100007a0:	8f41a783          	lw	a5,-1804(gp) # 100009f4 <rx_head>
+100007a4:	fee78ee3          	beq	a5,a4,100007a0 <uart_getc+0x4>
+100007a8:	03f77693          	andi	a3,a4,63
+100007ac:	8b018793          	addi	a5,gp,-1872 # 100009b0 <rx_q>
+100007b0:	00d787b3          	add	a5,a5,a3
+100007b4:	00170713          	addi	a4,a4,1
+100007b8:	0007c503          	lbu	a0,0(a5)
+100007bc:	8ee1a823          	sw	a4,-1808(gp) # 100009f0 <rx_tail>
+100007c0:	00008067          	ret

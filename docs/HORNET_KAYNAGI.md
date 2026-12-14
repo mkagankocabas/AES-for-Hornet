@@ -1,38 +1,31 @@
 # Hornet RTL'in kaynağı
 
-> **Durum: AÇIK SORU, laba gitmeden netleştirilmeli.**
-> Bu repodaki `rtl/` klasörü, GSTL'in herkese açık Hornet reposuyla **aynı değil**.
-> Hocanın "labın Hornet'i" dediği tasarımın hangisi olduğu teyit edilmeli.
+Bu repodaki işlemci, GSTL'in herkese açık **eski** Hornet'idir (RV32IM, Wishbone):
+[GSTL-ITU/HORNET-RV32IM](https://github.com/GSTL-ITU/HORNET-RV32IM), commit
+`226263872718bf2f1f511186cb3fe93b82d77155` (25.03.2026), `Vivado/src/`. README'si MIT lisansı belirtiyor.
 
-## Karşılaştırma (14.12.2026)
+> **Varsayım:** toplantıda "eski olan kullanılacak" denen Hornet'in bu repo olduğu kabul edildi
+> (yeni olan: gizli `HORNET-RV32IMF`). Labda teyit edilmeli.
 
-Referans: [GSTL-ITU/HORNET-RV32IM](https://github.com/GSTL-ITU/HORNET-RV32IM),
-commit `226263872718bf2f1f511186cb3fe93b82d77155` (25.03.2026).
+## `rtl/hornet/`: orijinal dosyalar
 
-| | Bu repo (`rtl/`) | GSTL-ITU/HORNET-RV32IM (`Vivado/src/`) |
-|---|---|---|
-| Çekirdek dosyaları | `hornet_core.v` + ayrı kademe modülleri (`if_stage.v` … `wb_stage.v`) | `core.v` / `core_wb.v` |
-| ISA | RV32IM + **F (FPU, `rtl/fpu/`)** | RV32IM |
-| Veri yolu | OBI benzeri istek/onay portları → AXI4-Lite (`axil_xbar`) | Wishbone |
-| Bellek | Ayrı IMEM (`0x0000_0000`) + DMEM (`0x1000_0000`) | Tek bellek `memory_2rw_wb`, reset vektörü `0x1000_0000` |
-| Çevre birimleri | `axil_uart` `0x2001_0000`, `axil_gpio` `0x2002_0000`, timer, sysctl | `uart_wb`, `gpio_wb` (`0x2000_8xxx`), `mtime`, `loader_wb`, debug |
-| Tetik | GPIO bit 24 → PMOD **JA1** (C17) | `gpio_wb.trigger_o` → PMOD **JA8** (E17) |
-| Saat | 100 MHz ÷ 4 = 25 MHz (sayaç + BUFG) | Clocking Wizard, 10 MHz (20 MHz de test edilmiş) |
-| Program yükleme | Bitstream'e gömülü BRAM (`$readmemh`) | `memory_init.mem` + UART `loader_wb` |
+20 dosya olduğu gibi kopyalandı. **Tek değişiklik** `memory_2rw_wb.v` içinde: `MEM_INIT` parametresi
+eklendi, program imajı `$readmemh` ile bitstream'e gömülüyor.
 
-Birebir aynı olan dosyalar yalnızca `ALU.v` ve `imm_decoder.v`. `control_unit.v` ve
-`csr_unit.v` farklı, geri kalan modüllerin karşılığı yok. Yani bu repodaki Hornet,
-GSTL çekirdeğinden türetilmiş/yeniden düzenlenmiş başka bir sürüm.
+## `rtl/soc/hornet_aes_top.v`: kart tepe modülü
 
-GSTL reposunun `Vivado/README.md` dosyası ayrıca labda daha önce `aes_main` adlı bir AES
-testinin implementasyonda denendiğini söylüyor; bu kodun yeri sorulmaya değer.
+Orijinal `fpga_top.v` temel alındı. Adres haritası ve tetik pini (JA8) aynı. Farklar:
 
-## Yapılacak
+| | Orijinal `fpga_top.v` | Burada | Neden |
+|---|---|---|---|
+| `loader_wb` (UART bootloader) | var | **yok** | UART'ta art arda `0x2d`, `0x70` (`-p`) görünce işlemciyi resetler. Açık metnin son baytı `0x2d` olup ardından yeni `p` komutu gelirse (yaklaşık 256 izde 1) toplama ortasında reset olurdu. Program zaten gömülü. |
+| Saat | Clocking Wizard IP | `MMCME2_BASE`, yine 10 MHz | IP üretme adımı gerekmesin |
+| RX, reset | doğrudan | senkronizörlü | asenkron girişler |
+| Bellek | 512 KB | 64 KB | AES için yeterli |
+| JA1 | 10 MHz saat çıkışı | tetiğin aynası | saat pini EM gürültüsü olur |
 
-1. Hocaya/laba sor: ölçümde hangi Hornet kullanılacak?
-   - **Bu repodaki SoC** kabul edilirse: bu dosyaya kaynağını (kimden, hangi repo/commit,
-     ne değiştirildi) yaz.
-   - **GSTL-ITU/HORNET-RV32IM** isteniyorsa: firmware'in yalnızca donanıma bağlı kısmı
-     değişir (UART/GPIO adresleri, tetik = `gpio_wb` bit 0, reset vektörü `0x1000_0000`,
-     linker script, 10 MHz için baud böleni). AES çekirdek kodu (`aes_encrypt`) aynı kalır.
-2. Tetik pinini ölçüm düzeneğindeki kabloya göre kesinleştir (JA1 mi JA8 mi).
+## Eski sürüm (AXI-lite + FPU'lu Hornet)
+
+Reponun önceki hali silinmedi: `yedek-2026-12-14` (dokunulmamış hali) ve `axi-hornet-yedek`
+(aynı çekirdek, FPU kapalı, hazır bitstream ve loglarla; 25 MHz, tetik JA1) dallarında duruyor.
+Donanım AES (`aes_sca_hw/`) da oradadır.

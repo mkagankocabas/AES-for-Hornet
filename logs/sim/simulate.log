@@ -1,0 +1,30 @@
+Time resolution is 1 ps
+==============================================================
+ GSTL HORNET-RV32IM + yazilim AES-128, Nexys 4 DDR tepe modulu
+==============================================================
+  OK  acilis self-test 'R'
+  OK  'v' -> 'H'
+  OK  'k' -> 'K'
+  OK  pt=00112233445566778899aabbccddeeff ct=69c4e0d86a7b0430d8cdb78070b4c55a tetik=505.7 us
+  OK  'k' -> 'K'
+  OK  pt=f69f2445df4f9b17ad2b417be66c3710 ct=7b0c785e27e8ad3f8223207104725dd4 tetik=505.7 us
+  OK  'z' -> 'E'
+  OK  'k' -> 'K'
+  OK  pt=2a3da60d3d12bb7409b9083ee1a96f2d ct=d468f0e0999ce5faa10844b279a7e63b tetik=505.7 us
+  OK  pt=14d6aa1faf73bb3fe8626c4bf58e207a ct=b1392ed7aa42eb2b7ff82902e09fceff tetik=505.7 us
+  OK  pt=0f9ee7de8df85ba8d0f147414ca21aea ct=69b7d8dc6ab12dcdee1d54ae0fbf8c96 tetik=505.7 us
+  OK  pt=eafc5a04066f687f8c6d422aa6cdc727 ct=9a42f323be3d156cb3ee42a219ab250f tetik=505.7 us
+  OK  pt=9dc002409d25e5e41d3192031e1f3ebb ct=cb248e417f53442859c3e47b91e0c92c tetik=505.7 us
+  OK  'k' -> 'K'
+  OK  pt=c7482a532f29dc6968291e8e847fe74c ct=e8c7be2d8291f91948b0e3052e67ca7d tetik=505.7 us
+  OK  pt=2fddc90a1b0f5d2d2b95773910e54e8f ct=44cc63ec50d470f8432b42cfd1a054c6 tetik=505.7 us
+  OK  pt=e0d57fc7c8e89bd9ac3d756b07d48781 ct=5a367282cd0687cfbf5afa5456c96e91 tetik=505.7 us
+  OK  pt=a0eeb033cd7428e885c1808cfc14d10b ct=12276ea984f8b422c61d022c49e9607a tetik=505.7 us
+  OK  pt=f294e911f989c1b1c1e49f350fd09a3d ct=f4aa5d0cd8484b4573367445ac890d74 tetik=505.7 us
+  OK  'v' -> 'H'
+--------------------------------------------------------------
+ 12 sifreleme, 12 tetik, tetik genisligi 505.7 - 505.7 us
+ TUM TESTLER BASARILI
+SIM_RESULT: PASS
+$finish called at time : 48905205 ns : File "C:/Users/MKKOMEN3/Desktop/AI-for-SCA/tb/tb_hornet_aes_top.sv" Line 134
+INFO: xsimkernel Simulation Memory Usage: 29384 KB (Peak: 29384 KB), Simulation CPU Usage: 145264 ms

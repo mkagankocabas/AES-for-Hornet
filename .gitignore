@@ -1,16 +1,10 @@
 build/
-reports/
-vivado_sim/
+vivado/
 .Xil/
 *.jou
-*.log
-*.pb
-*.wdb
-*.str
+*.backup.*
+vivado_pid*.str
 __pycache__/
 *.pyc
-
-# Teslim loglari (Vivado ciktilari) takip edilir
-!aes_sca_hw/logs/**
-!logs/**
-vivado_fpga/
+*.npz
+retry_open_fs.log

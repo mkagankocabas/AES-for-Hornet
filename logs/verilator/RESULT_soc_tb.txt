@@ -1,4 +1,0 @@
-Beklenen: 52 48 4b 69 c4 e0 d8 6a 7b 04 30 d8 cd b7 80 70 b4 c5 5a ae 4e a8 f7 8f b8 58 84 cb 77 dc 4d 11 e9 83 92
-Alinan  : 52 48 4b 69 c4 e0 d8 6a 7b 04 30 d8 cd b7 80 70 b4 c5 5a ae 4e a8 f7 8f b8 58 84 cb 77 dc 4d 11 e9 83 92
-SIM_RESULT: PASS
-Not: sondaki 'TIMEOUT' satiri normaldir; firmware sonsuz dongude yeni komut bekler, tb +timeout ile durur.

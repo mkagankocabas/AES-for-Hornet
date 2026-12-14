@@ -1,99 +1,49 @@
 # AI-for-SCA
 
-İTÜ GSTL EM yan-kanal düzeneği için AES-128 hedefleri. Kart: Nexys 4 DDR (Artix-7 XC7A100T). **Ana sistem: Hornet RISC-V üzerinde yazılım AES.**
+Hornet RISC-V işlemcisinde çalışan **yazılım AES-128**; derin öğrenme tabanlı yan kanal analizi için EM izi toplama hedefi.
+Kart: Nexys 4 DDR (XC7A100T). İşlemci: GSTL'in açık kaynak [HORNET-RV32IM](docs/HORNET_KAYNAGI.md)'i, 10 MHz.
 
-## Laba gitmeden önce: hocanın istediği maddeler
+## Kullanım
 
-| İstenen | Nerede | Durum |
-|---|---|---|
-| Hornet RTL'in tamamı | `rtl/core`, `rtl/soc`, `rtl/fpu` | var. **Kaynağı açık soru:** [docs/HORNET_KAYNAGI.md](docs/HORNET_KAYNAGI.md) |
-| Hornet belleğine ne yükleniyor | [docs/BELLEK_VE_DERLEME.md](docs/BELLEK_VE_DERLEME.md), `firmware_image/` | var (imem/dmem hex, ELF, dump, map) |
-| C kodu nasıl derleniyor | [docs/BELLEK_VE_DERLEME.md](docs/BELLEK_VE_DERLEME.md), `build.py` | var |
-| Tüm C kodu | `sw/` | var |
-| Donanım blok diyagramları | [docs/BLOK_DIYAGRAMLARI.md](docs/BLOK_DIYAGRAMLARI.md), `docs/img/*.svg` | var |
-| C AES'in Hornet'te doğru ciphertext verdiği simülasyon | `logs/hornet_sw_sim/` (xsim), `logs/verilator/` (Verilator) | PASS, iki simülatörde |
-| UART + tetik senkronlu FPGA tasarımı | `fpga/`, kart simülasyonu `logs/verilator/sim_fpga_top.log` | simülasyon PASS, **bitstream üretilecek** |
-| Python script + loglar | `test/aes_collect.py`, `logs/python_dryrun/` | kuru çalıştırma var, **kart logu labda** |
-| MATLAB tarafı / senkronizasyon | `matlab/aes_capture.m`, [docs/LAB_AKISI.md](docs/LAB_AKISI.md) | şablon; osiloskop fonksiyonları labın koduyla doldurulacak |
-
-Adım adım: [docs/LAB_AKISI.md](docs/LAB_AKISI.md).
-
-Ortak UART protokolü (115200 8N1), MATLAB toplama kodu hepsinde değişmeden çalışır:
-
-| PC → FPGA | FPGA → PC |
+| Komut | İş |
 |---|---|
+| `program.bat` | Hazır `bitstream/hornet_aes.bit` dosyasını karta yükler |
+| `python test/aes_collect.py --port COMx --n 1000` | Kartı osiloskopsuz kontrol eder, log yazar |
+| `run_sim.bat` | Firmware'i derler, xsim ile doğrular |
+| `build_bitstream.bat` | Simülasyon + sentez + bitstream |
+
+Labda izlenecek adımlar: [docs/LAB_AKISI.md](docs/LAB_AKISI.md)
+
+## UART protokolü (115200 8N1)
+
+| PC → kart | Kart → PC |
+|---|---|
+| (açılış) | `R` self-test geçti, `X` kaldı |
 | `v` | `H` |
 | `k` + 16 bayt anahtar | `K` |
-| `p` + 16 bayt açık metin | 16 bayt şifreli metin (tetikli) |
+| `p` + 16 bayt açık metin | 16 bayt şifreli metin |
 | diğer | `E` |
-| (açılış) | `R` self-test geçti / `X` kaldı |
 
----
+Tetik **PMOD JA8**'dedir (JA1 ve LED0 ayna) ve yalnızca `aes_encrypt()` çalışırken yüksektir; bu sırada UART ve kesme yoktur.
 
-## 1. Yazılım AES — Hornet RISC-V (ana sistem)
+## Klasörler
 
-**Mantık:** STM32 veri setindeki AES mikrodenetleyicide yazılımla çalışıyor. RISC-V karşılığı için AES, Hornet işlemcisinde C koduyla çalışır; sızıntı tipi (bayt bayt S-box) ve SCAAML saldırı noktaları aynı kalır.
-
-Firmware: `sw/examples/aes-uart-fpga/aes_sca_main.c` — AES-128 + UART protokolü + tetik.
-Tetik: şifreleme boyunca GPIO 24 yüksek → **PMOD JA1** (LED0 ayna). Şifreleme ~170–200 µs (GCC sürümüne bağlı; GCC 14.2 ile Verilator'da 202.3 µs).
-
-### 1A. Firmware gömülü Hornet bitstream'i
-
-Hornet SoC + AES firmware'i tek bitstream'de; yüklenince çalışır.
-
-| Dosya | Ne yapar |
+| Klasör | İçerik |
 |---|---|
-| `build_bitstream.bat` | Firmware'i derler (yoksa), kart tepe modülü simülasyonu + sentez + `output/hornet_aes_sw.bit` |
-| `program.bat` | `output/hornet_aes_sw.bit`'i karta yükler |
-| `fpga/hornet_nexys4ddr_top.v` | Kart tepe modülü: 100→25 MHz, UART C4/D4, gpio[31:24]→PMOD JA, gpio[15:0]→LED |
-| `fpga/hornet_nexys4ddr.xdc` | Pinler |
-| `fpga/tb_hornet_nexys4ddr_top.sv` | Gerçek 115200 baud ile `R`, `H`, `K`, 2 şifreleme + JA1 tetik, `E` testi |
+| `rtl/hornet/` | GSTL Hornet çekirdeği ve çevre birimleri |
+| `rtl/soc/` | Kart tepe modülü |
+| `sw/` | C kodu: AES, UART sürücüsü, başlangıç kodu, linker script |
+| `firmware_image/` | Belleğe yüklenen imaj: ELF, dump, map, mem |
+| `tb/`, `test/` | Testbench, test vektörleri, Python AES referansı ve kart kontrol scripti |
+| `fpga/`, `tools/` | Pin dosyası, derleme scriptleri |
+| `bitstream/`, `logs/` | Hazır bitstream; simülasyon, sentez ve zamanlama logları |
+| `docs/` | [Blok diyagramları](docs/BLOK_DIYAGRAMLARI.md), [bellek ve derleme](docs/BELLEK_VE_DERLEME.md), [Hornet kaynağı](docs/HORNET_KAYNAGI.md), [lab adımları](docs/LAB_AKISI.md) |
 
-Durum: kaynaklar ve build scripti hazır; bitstream henüz üretilmedi, kartta test edilmedi.
+## Durum
 
-### 1B. Labın Hornet bitstream'i + firmware yükleme
-
-Kartta labın Hornet bitstream'i varsa yalnızca firmware değişir.
-
-1. `run_all.bat` — firmware'i derler (`build/aes_sca.elf`) ve Hornet + firmware'i xsim'de doğrular
-2. Firmware'i labın yöntemiyle (bootloader/UART) yükle
-3. Tetik pinini labın bitstream'ine göre doğrula: firmware GPIO 24 kullanır (JA = gpio[31:24] ise JA1). GSTL'in eski Hornet tasarımında tetik JA8'dedir.
-
-### Ortak doğrulama
-
-| Yol | |
+| | |
 |---|---|
-| `run_all.bat` | Derleme + xsim, sonuç `reports/RESULT.txt` |
-| `test/aes_collect.py` | Kartta UART kontrolü (osiloskopsuz, MATLAB kapalıyken): `python test/aes_collect.py --port COM4 --n 1000` |
-| `test/aes_ref.py` | Referans AES |
-| `logs/hornet_sw_sim/` | Derleme + simülasyon logları (xsim) |
-| `sim_verilator.sh` | Linux/WSL'de Vivado'suz ikinci simülasyon (SoC + kart tepe modülü), `logs/verilator/` |
-| `test/fake_board.py` | Kart olmadan Python scriptini denemek için sanal kart (Linux/macOS) |
-
-Sonuç (10.12.2026, Vivado 2026.1):
-- Firmware `aes_sca.elf`, text 3380 B
-- xsim: UART çıkışı 35/35 bayt beklenenle aynı (`R`, `H`, `K`, 2 × 16 bayt ciphertext) → PASS
-- `test/aes_ref.py`: `cryptography` kütüphanesine karşı 2000 rastgele vektör, 0 uyuşmazlık
-
----
-
-## 2. Donanım AES — FPGA devresi (ek çalışma, `aes_sca_hw/`)
-
-**Mantık:** AES işlemcide değil, doğrudan FPGA mantığında bir devre olarak çalışır; işlemci ve yazılım yoktur. Bir blok 10 saat çevriminde (400 ns) biter, tetiği devre üretir. Sızıntı tipi yazılım AES'ten farklıdır; STM32 veri setiyle birebir kıyas için uygun değildir.
-
-- `aes_sca_hw/program.bat` — hazır bitstream'i yükler (`sim.bat` simülasyon, `build.bat` yeniden derleme)
-- Tetik: **PMOD JC1** (K1) → AUX In, GND: PMOD JC5
-- Ayrıntı: `aes_sca_hw/README.md`
-
-Sonuç (10.12.2026, Vivado 2026.1, BASIC lisans):
-- `tb_aes128_core` PASS (7 bilinen-cevap vektörü, tetik/gecikme, reset testleri); `tb_aes_sca_top` PASS (UART U1–U6)
-- Sentez / implementasyon / bitstream: 0 hata, 0 kritik uyarı, DRC 0 ihlal; zamanlama sağlandı (WNS +8.161 ns)
-- Kaynak: LUT 1896 (%2.99), FF 2181 (%1.72), BRAM 4, IO 21; güç ~0.112 W
-- Bitstream: `aes_sca_hw/output/aes_sca_hw.bit` (SHA-256 `4ab41c90a31d5212a737d4d474e5bea6da7bc8b01217d05f3abc16fb942070aa`)
-- Loglar: `aes_sca_hw/logs/`
-
----
-
-## Yapılmadı
-- Kart üzerinde EM iz toplama (henüz 0 iz)
-- 1A bitstream üretimi ve kart testi
+| Simülasyon (xsim, gerçek 115200 baud) | **PASS**: 12 şifreleme, 12 tetik, 505.7 µs sabit genişlik (`logs/sim/simulate.log`) |
+| Bitstream | hazır, zamanlama sağlandı: WNS +34.0 ns, WHS +0.04 ns; LUT %8, BRAM %12 (`logs/fpga/`). DRC'de 0 hata; 21 uyarı, çekirdeğin asenkron reset'li yazmaçlarından (reset üst modülde saate senkron) |
+| Kartta test | **yapılmadı** |
+| EM izi | **0**, labda toplanacak |
